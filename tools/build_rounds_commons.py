@@ -25,7 +25,7 @@ import urllib.request
 
 API = "https://commons.wikimedia.org/w/api.php"
 UA = "WhenAmIGame/0.1 (https://github.com/kiyo-poi/when-am-i; game data research)"
-WAIT = 2.0
+WAIT = float(os.environ.get("WAIT", "1.0"))
 MIN_PHOTOS = 3
 MAX_SPREAD_M = 150      # photos of one round lie within this distance of its first photo
 YEAR_TOL = 1            # ... and within this many years of it
@@ -105,21 +105,21 @@ def metres(lat1, lon1, lat2, lon2):
 
 
 def photos_around(lat, lon):
-    """Geotagged photos within 1 km of a point, with year, licence, author, image url."""
+    """Geotagged photos within 1 km of a point, with year, licence, author, image url.
+    Lists up to 500 files first (cheap), then reads their details 50 at a time."""
+    data = get({"action": "query", "list": "geosearch", "gscoord": f"{lat}|{lon}", "gsradius": "1000",
+                "gsnamespace": "6", "gslimit": "500"})
+    hits = {h["title"]: h for h in data.get("query", {}).get("geosearch", [])}
+    titles = [t for t in hits if t.lower().endswith((".jpg", ".jpeg"))]
     found = {}
-    cont = {}
-    for _ in range(4):  # up to 4 pages of 50
-        params = {
-            "action": "query", "generator": "geosearch", "ggscoord": f"{lat}|{lon}", "ggsradius": "1000",
-            "ggsnamespace": "6", "ggslimit": "50", "prop": "imageinfo|coordinates",
-            "iiprop": "url|extmetadata|mime", "iiurlwidth": "1600",
-            "iiextmetadatafilter": "DateTimeOriginal|LicenseShortName|Artist|Categories|ObjectName",
-        }
-        params.update(cont)
-        data = get(params)
+    for i in range(0, len(titles), 50):
+        batch = titles[i:i + 50]
+        data = get({"action": "query", "titles": "|".join(batch), "prop": "imageinfo",
+                    "iiprop": "url|extmetadata|mime", "iiurlwidth": "1600",
+                    "iiextmetadatafilter": "DateTimeOriginal|LicenseShortName|Artist|Categories"})
         for p in data.get("query", {}).get("pages", {}).values():
             ii = (p.get("imageinfo") or [{}])[0]
-            co = (p.get("coordinates") or [{}])[0]
+            co = hits.get(p.get("title"), {})
             if ii.get("mime") != "image/jpeg" or "lat" not in co:
                 continue
             m = ii.get("extmetadata", {})
@@ -137,13 +137,10 @@ def photos_around(lat, lon):
                 "license": lic, "author": strip_html(m.get("Artist", {}).get("value"))[:80] or "Unknown",
                 "interior": bool(INTERIOR.search(title + " " + cats)),
             }
-        if "continue" not in data:
-            break
-        cont = data["continue"]
     return list(found.values())
 
 
-def grid(lat, lon, step_m=1800, n=3):
+def grid(lat, lon, step_m=1800, n=int(os.environ.get("GRID", "2"))):
     """n x n points around the centre, step_m apart."""
     half = (n - 1) / 2
     for i in range(n):

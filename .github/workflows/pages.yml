@@ -1,0 +1,70 @@
+# Builds one GitHub Pages site from two branches:
+#   main -> https://<owner>.github.io/when-am-i/       (production)
+#   stg  -> https://<owner>.github.io/when-am-i/stg/   (staging)
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main, stg]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main (production)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site
+
+      - name: Check whether a stg branch exists
+        id: stg
+        run: |
+          if git ls-remote --exit-code --heads "https://github.com/${{ github.repository }}.git" stg >/dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check out stg (staging)
+        if: steps.stg.outputs.exists == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: stg
+          path: stg-src
+
+      - name: Assemble the site
+        run: |
+          rm -rf site/.git site/.github
+          if [ -d stg-src ]; then
+            rm -rf stg-src/.git stg-src/.github
+            mkdir -p site/stg
+            cp -r stg-src/. site/stg/
+            sed -i 's/env: "prod"/env: "stg"/' site/stg/js/config.js
+          fi
+          touch site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

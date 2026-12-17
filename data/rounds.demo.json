@@ -1,0 +1,396 @@
+{
+ "version": 1,
+ "note": "DEMO DATA for staging only. Replace with real rounds before production.",
+ "rounds": [
+  {
+   "id": "demo-1",
+   "place": "Sample Harbour",
+   "country": "Demo Country A",
+   "year": 1962,
+   "start": "s1",
+   "sky": {
+    "img": "assets/demo/r1-sky.svg"
+   },
+   "nodes": [
+    {
+     "id": "s1",
+     "img": "assets/demo/r1-s1.svg",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "s2",
+     "img": "assets/demo/r1-s2.svg",
+     "x": 45,
+     "y": 10
+    },
+    {
+     "id": "s3",
+     "img": "assets/demo/r1-s3.svg",
+     "x": 90,
+     "y": -5
+    },
+    {
+     "id": "s4",
+     "img": "assets/demo/r1-s4.svg",
+     "x": 40,
+     "y": 70
+    },
+    {
+     "id": "s5",
+     "img": "assets/demo/r1-s5.svg",
+     "x": -50,
+     "y": 40
+    }
+   ],
+   "doors": [
+    {
+     "node": "s2",
+     "label": "Step into this building",
+     "x": 55,
+     "y": 42,
+     "interior": "i1"
+    }
+   ],
+   "interiors": [
+    {
+     "id": "i1",
+     "img": "assets/demo/r1-in.svg",
+     "label": "a building",
+     "clues": [
+      {
+       "x": 30,
+       "y": 45,
+       "title": "Demo clue A",
+       "note": "In the real game this describes an object in the photo."
+      },
+      {
+       "x": 70,
+       "y": 30,
+       "title": "Demo clue B",
+       "note": "Every clue will be a real, checkable detail."
+      }
+     ]
+    }
+   ],
+   "giveaways": [
+    "Demo clue A",
+    "Demo clue B"
+   ],
+   "credit": "Demo placeholder image — not a real photo",
+   "license": "—"
+  },
+  {
+   "id": "demo-2",
+   "place": "Sample Old Town",
+   "country": "Demo Country B",
+   "year": 1985,
+   "start": "s1",
+   "sky": {
+    "img": "assets/demo/r2-sky.svg"
+   },
+   "nodes": [
+    {
+     "id": "s1",
+     "img": "assets/demo/r2-s1.svg",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "s2",
+     "img": "assets/demo/r2-s2.svg",
+     "x": 45,
+     "y": 10
+    },
+    {
+     "id": "s3",
+     "img": "assets/demo/r2-s3.svg",
+     "x": 90,
+     "y": -5
+    },
+    {
+     "id": "s4",
+     "img": "assets/demo/r2-s4.svg",
+     "x": 40,
+     "y": 70
+    },
+    {
+     "id": "s5",
+     "img": "assets/demo/r2-s5.svg",
+     "x": -50,
+     "y": 40
+    }
+   ],
+   "doors": [
+    {
+     "node": "s2",
+     "label": "Step into this building",
+     "x": 55,
+     "y": 42,
+     "interior": "i1"
+    }
+   ],
+   "interiors": [
+    {
+     "id": "i1",
+     "img": "assets/demo/r2-in.svg",
+     "label": "a building",
+     "clues": [
+      {
+       "x": 30,
+       "y": 45,
+       "title": "Demo clue A",
+       "note": "In the real game this describes an object in the photo."
+      },
+      {
+       "x": 70,
+       "y": 30,
+       "title": "Demo clue B",
+       "note": "Every clue will be a real, checkable detail."
+      }
+     ]
+    }
+   ],
+   "giveaways": [
+    "Demo clue A",
+    "Demo clue B"
+   ],
+   "credit": "Demo placeholder image — not a real photo",
+   "license": "—"
+  },
+  {
+   "id": "demo-3",
+   "place": "Sample Station District",
+   "country": "Demo Country C",
+   "year": 1938,
+   "start": "s1",
+   "sky": {
+    "img": "assets/demo/r3-sky.svg"
+   },
+   "nodes": [
+    {
+     "id": "s1",
+     "img": "assets/demo/r3-s1.svg",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "s2",
+     "img": "assets/demo/r3-s2.svg",
+     "x": 45,
+     "y": 10
+    },
+    {
+     "id": "s3",
+     "img": "assets/demo/r3-s3.svg",
+     "x": 90,
+     "y": -5
+    },
+    {
+     "id": "s4",
+     "img": "assets/demo/r3-s4.svg",
+     "x": 40,
+     "y": 70
+    },
+    {
+     "id": "s5",
+     "img": "assets/demo/r3-s5.svg",
+     "x": -50,
+     "y": 40
+    }
+   ],
+   "doors": [
+    {
+     "node": "s2",
+     "label": "Step into this building",
+     "x": 55,
+     "y": 42,
+     "interior": "i1"
+    }
+   ],
+   "interiors": [
+    {
+     "id": "i1",
+     "img": "assets/demo/r3-in.svg",
+     "label": "a building",
+     "clues": [
+      {
+       "x": 30,
+       "y": 45,
+       "title": "Demo clue A",
+       "note": "In the real game this describes an object in the photo."
+      },
+      {
+       "x": 70,
+       "y": 30,
+       "title": "Demo clue B",
+       "note": "Every clue will be a real, checkable detail."
+      }
+     ]
+    }
+   ],
+   "giveaways": [
+    "Demo clue A",
+    "Demo clue B"
+   ],
+   "credit": "Demo placeholder image — not a real photo",
+   "license": "—"
+  },
+  {
+   "id": "demo-4",
+   "place": "Sample Market Street",
+   "country": "Demo Country D",
+   "year": 2016,
+   "start": "s1",
+   "sky": {
+    "img": "assets/demo/r4-sky.svg"
+   },
+   "nodes": [
+    {
+     "id": "s1",
+     "img": "assets/demo/r4-s1.svg",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "s2",
+     "img": "assets/demo/r4-s2.svg",
+     "x": 45,
+     "y": 10
+    },
+    {
+     "id": "s3",
+     "img": "assets/demo/r4-s3.svg",
+     "x": 90,
+     "y": -5
+    },
+    {
+     "id": "s4",
+     "img": "assets/demo/r4-s4.svg",
+     "x": 40,
+     "y": 70
+    },
+    {
+     "id": "s5",
+     "img": "assets/demo/r4-s5.svg",
+     "x": -50,
+     "y": 40
+    }
+   ],
+   "doors": [
+    {
+     "node": "s2",
+     "label": "Step into this building",
+     "x": 55,
+     "y": 42,
+     "interior": "i1"
+    }
+   ],
+   "interiors": [
+    {
+     "id": "i1",
+     "img": "assets/demo/r4-in.svg",
+     "label": "a building",
+     "clues": [
+      {
+       "x": 30,
+       "y": 45,
+       "title": "Demo clue A",
+       "note": "In the real game this describes an object in the photo."
+      },
+      {
+       "x": 70,
+       "y": 30,
+       "title": "Demo clue B",
+       "note": "Every clue will be a real, checkable detail."
+      }
+     ]
+    }
+   ],
+   "giveaways": [
+    "Demo clue A",
+    "Demo clue B"
+   ],
+   "credit": "Demo placeholder image — not a real photo",
+   "license": "—"
+  },
+  {
+   "id": "demo-5",
+   "place": "Sample Riverside",
+   "country": "Demo Country E",
+   "year": 1974,
+   "start": "s1",
+   "sky": {
+    "img": "assets/demo/r5-sky.svg"
+   },
+   "nodes": [
+    {
+     "id": "s1",
+     "img": "assets/demo/r5-s1.svg",
+     "x": 0,
+     "y": 0
+    },
+    {
+     "id": "s2",
+     "img": "assets/demo/r5-s2.svg",
+     "x": 45,
+     "y": 10
+    },
+    {
+     "id": "s3",
+     "img": "assets/demo/r5-s3.svg",
+     "x": 90,
+     "y": -5
+    },
+    {
+     "id": "s4",
+     "img": "assets/demo/r5-s4.svg",
+     "x": 40,
+     "y": 70
+    },
+    {
+     "id": "s5",
+     "img": "assets/demo/r5-s5.svg",
+     "x": -50,
+     "y": 40
+    }
+   ],
+   "doors": [
+    {
+     "node": "s2",
+     "label": "Step into this building",
+     "x": 55,
+     "y": 42,
+     "interior": "i1"
+    }
+   ],
+   "interiors": [
+    {
+     "id": "i1",
+     "img": "assets/demo/r5-in.svg",
+     "label": "a building",
+     "clues": [
+      {
+       "x": 30,
+       "y": 45,
+       "title": "Demo clue A",
+       "note": "In the real game this describes an object in the photo."
+      },
+      {
+       "x": 70,
+       "y": 30,
+       "title": "Demo clue B",
+       "note": "Every clue will be a real, checkable detail."
+      }
+     ]
+    }
+   ],
+   "giveaways": [
+    "Demo clue A",
+    "Demo clue B"
+   ],
+   "credit": "Demo placeholder image — not a real photo",
+   "license": "—"
+  }
+ ]
+}

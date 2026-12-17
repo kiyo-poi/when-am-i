@@ -40,7 +40,7 @@ select{font:inherit;padding:8px;border-radius:8px;background:#16130F;color:#F4EE
 <script>
 (async function () {
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const small = (u) => u.replace(/\/1600px-/, "/330px-");
+  const small = (u) => u.replace("width=1600", "width=330");
   const data = await (await fetch("data/rounds.json", { cache: "no-cache" })).json();
   const rounds = data.rounds || [];
   const dropped = new Set();
@@ -51,9 +51,9 @@ select{font:inherit;padding:8px;border-radius:8px;background:#16130F;color:#F4EE
     const shown = rounds.filter((r) => !city.value || r.place === city.value);
     list.innerHTML = shown.map((r) =>
       '<section class="round' + (dropped.has(r.id) ? " drop" : "") + '" data-id="' + esc(r.id) + '">' +
-        '<div class="head"><label><input type="checkbox"' + (dropped.has(r.id) ? "" : " checked") + '> Keep</label><b>' + esc(r.place) + " · " + r.year + "</b><span>" + esc(r.id) + " · " + r.nodes.length + " street" + (r.interiors.length ? " · " + r.interiors.length + " inside" : "") + "</span></div>" +
+        '<div class="head"><label><input type="checkbox"' + (dropped.has(r.id) ? "" : " checked") + '> Keep</label><b>' + esc(r.place) + " · " + r.year + "</b><span>" + esc(r.id) + " · " + r.nodes.length + " street" + ((r.interiors||[]).length ? " · " + (r.interiors||[]).length + " inside" : "") + "</span></div>" +
         '<div class="strip">' + r.nodes.map((n) => '<img loading="lazy" src="' + esc(small(n.img)) + '" alt="">').join("") +
-          r.interiors.map((i) => '<img class="in" loading="lazy" src="' + esc(small(i.img)) + '" alt="">').join("") + "</div>" +
+          (r.interiors||[]).map((i) => '<img class="in" loading="lazy" src="' + esc(small(i.img)) + '" alt="">').join("") + "</div>" +
       "</section>").join("");
     document.getElementById("count").textContent = (rounds.length - dropped.size) + " of " + rounds.length + " kept";
     list.querySelectorAll("input[type=checkbox]").forEach((cb) => cb.addEventListener("change", (e) => {

@@ -128,8 +128,8 @@
     const byId = {}; r.nodes.forEach((nd) => { byId[nd.id] = nd; });
     round = {
       data: r, byId: byId, at: r.start || r.nodes[0].id, start: r.start || r.nodes[0].id,
-      walked: 0, inside: null, wentInside: false, found: {}, guess: Math.round((CFG.minYear + CFG.maxYear) / 2) + 15,
-      timeLeft: CFG.roundSeconds, locked: false, toast: ""
+      walked: 0, inside: null, wentInside: false, found: {}, guess: Math.min(CFG.maxYear, new Date().getFullYear()),
+      timeLeft: CFG.roundSeconds, locked: false, toast: "", zoom: { z: 1, x: 0, y: 0 }, turn: ""
     };
     if (r.sky && r.sky.img && !reduceMotion()) {
       app.innerHTML = '<div class="sky"><img src="' + esc(r.sky.img) + '" alt="Seen from the sky: ' + esc(r.place) + '"><p>Landing in ' + esc(r.place) + "…</p></div>";
@@ -150,17 +150,33 @@
   }
   const mmss = (s) => String(Math.floor(Math.max(0, s) / 60)).padStart(2, "0") + ":" + String(Math.max(0, s) % 60).padStart(2, "0");
 
+  // Photos taken within SAME_SPOT metres of each other count as one spot:
+  // switching between them is turning around (free), not walking.
+  const SAME_SPOT = 15;
+  function viewsHere() {
+    const here = round.byId[round.at];
+    return round.data.nodes.filter((nd) => dist(here, nd) < SAME_SPOT);
+  }
   function neighbours() {
     const here = round.byId[round.at];
     const start = round.byId[round.start];
     const left = CFG.walkBudgetMeters - round.walked;
-    return round.data.nodes
-      .filter((nd) => nd.id !== here.id)
+    const spots = [];
+    round.data.nodes
       .map((nd) => ({ nd: nd, d: dist(here, nd), ang: Math.atan2(nd.x - here.x, nd.y - here.y) * 180 / Math.PI }))
-      .filter((o) => o.d <= 120)
+      .filter((o) => o.d >= SAME_SPOT && o.d <= 150)
       .sort((a, b) => a.d - b.d)
-      .slice(0, 4)
-      .map((o) => Object.assign(o, { ok: o.d <= left && dist(start, o.nd) <= CFG.roamRadiusMeters }));
+      .forEach((o) => { if (!spots.some((p) => dist(p.nd, o.nd) < SAME_SPOT)) spots.push(o); });
+    return spots.slice(0, 4).map((o) => Object.assign(o, { ok: o.d <= left && dist(start, o.nd) <= CFG.roamRadiusMeters }));
+  }
+  function setView(nodeId, dir) {
+    round.at = nodeId; round.turn = dir || ""; round.zoom = { z: 1, x: 0, y: 0 }; renderPlay();
+  }
+  function turn(step) {
+    const v = viewsHere();
+    if (v.length < 2) return;
+    const i = v.findIndex((nd) => nd.id === round.at);
+    setView(v[(i + step + v.length) % v.length].id, step > 0 ? "right" : "left");
   }
 
   function renderPlay() {
@@ -174,7 +190,12 @@
     const alt = interior ? "Inside: " + (interior.label || "a building") : "Street view in " + r.place;
 
     let stage =
-      '<img class="photo" src="' + esc(img) + '" alt="' + esc(alt) + '">' +
+      '<div class="photo-frame"><img class="photo' + (round.turn ? " turn-" + round.turn : "") + '" src="' + esc(round.zoom.z > 1.5 ? hiRes(img) : img) + '" alt="' + esc(alt) + '" draggable="false"></div>' +
+      '<div class="zoompad" role="group" aria-label="Zoom">' +
+        '<button class="zoom-btn" data-zoom="1.5" aria-label="Zoom in">+</button>' +
+        '<button class="zoom-btn" data-zoom="0.6667" aria-label="Zoom out">−</button>' +
+        '<button class="zoom-btn" data-zoom="0" aria-label="Reset zoom"' + (round.zoom.z > 1 ? "" : " hidden") + '>1×</button>' +
+      "</div>" +
       '<div class="hud">' +
         '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
           (interior
@@ -202,10 +223,17 @@
       (r.doors || []).filter((d) => d.node === round.at).forEach((d) => {
         stage += '<button class="enter" data-door="' + esc(d.interior) + '" style="left:' + clamp(d.x, 10, 90) + "%;top:" + clamp(d.y, 20, 70) + '%">' + icon.door + " " + esc(d.label || "Step inside") + "</button>";
       });
+      const views = viewsHere();
+      if (views.length > 1) {
+        const vi = views.findIndex((nd) => nd.id === round.at) + 1;
+        stage += '<button class="turn-btn left" data-turn="-1" aria-label="Turn left">' + icon.arrow(-90) + "</button>" +
+          '<button class="turn-btn right" data-turn="1" aria-label="Turn right">' + icon.arrow(90) + "</button>" +
+          '<span class="chip lookchip">Looking around · ' + vi + " / " + views.length + "</span>";
+      }
       const nb = neighbours();
       stage += '<div class="walkpad" role="group" aria-label="Walk">' + (nb.length ? nb.map((o, i) =>
         '<button class="round-btn" data-go="' + i + '"' + (o.ok ? "" : " disabled") + ' aria-label="Walk ' + Math.round(o.d) + ' metres">' + icon.arrow(o.ang) + "<span>" + Math.round(o.d) + "m</span></button>").join("")
-        : '<span class="chip" style="color:var(--muted)">Nowhere else to walk here</span>') + "</div>";
+        : '<span class="chip" style="color:var(--muted)">' + (views.length > 1 ? "Turn around to look" : "Nowhere else to walk here") + "</span>") + "</div>";
       round._nb = nb;
     } else {
       (interior.clues || []).forEach((c, i) => {
@@ -247,17 +275,104 @@
     app.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => {
       const o = round._nb[Number(b.dataset.go)];
       if (!o || !o.ok) return;
-      round.walked += Math.round(o.d); round.at = o.nd.id; renderPlay();
+      round.walked += Math.round(o.d); setView(o.nd.id, "walk");
     }));
+    app.querySelectorAll("[data-turn]").forEach((b) => b.addEventListener("click", () => turn(Number(b.dataset.turn))));
+    setupZoom();
     app.querySelectorAll("[data-door]").forEach((b) => b.addEventListener("click", () => {
-      round.inside = b.dataset.door; round.wentInside = true; renderPlay();
+      round.inside = b.dataset.door; round.wentInside = true; round.zoom = { z: 1, x: 0, y: 0 }; round.turn = "walk"; renderPlay();
     }));
     const leave = document.getElementById("leave");
-    if (leave) leave.addEventListener("click", () => { round.inside = null; renderPlay(); });
+    if (leave) leave.addEventListener("click", () => { round.inside = null; setView(round.at, "walk"); });
     app.querySelectorAll("[data-clue]").forEach((b) => b.addEventListener("click", () => {
       round.found[round.inside + ":" + b.dataset.clue] = true; renderPlay();
     }));
   }
+
+  // Zoom: buttons, mouse wheel, pinch, double-tap; drag to look around while zoomed.
+  const hiRes = (u) => u.replace("width=1600", "width=3200");
+  function setupZoom() {
+    const frame = app.querySelector(".photo-frame");
+    const img = frame && frame.querySelector("img");
+    if (!img) return;
+    const Z = round.zoom;
+    const reset = app.querySelector('[data-zoom="0"]');
+    function apply(anim) {
+      Z.z = Math.min(5, Math.max(1, Z.z));
+      if (Z.z === 1) { Z.x = 0; Z.y = 0; }
+      const mx = frame.clientWidth * (Z.z - 1) / 2, my = frame.clientHeight * (Z.z - 1) / 2;
+      Z.x = Math.min(mx, Math.max(-mx, Z.x)); Z.y = Math.min(my, Math.max(-my, Z.y));
+      img.style.transition = anim ? "transform .2s ease" : "none";
+      img.style.transform = "translate(" + Z.x + "px," + Z.y + "px) scale(" + Z.z + ")";
+      frame.classList.toggle("zoomed", Z.z > 1);
+      if (reset) reset.hidden = Z.z <= 1;
+      if (Z.z > 1.5 && img.src.indexOf("width=1600") > -1) {
+        const big = new Image(); big.onload = () => { img.src = big.src; }; big.src = hiRes(img.src);
+      }
+    }
+    function zoomAt(factor, cx, cy) {
+      const r = frame.getBoundingClientRect();
+      const ox = cx === undefined ? 0 : cx - r.left - r.width / 2;
+      const oy = cy === undefined ? 0 : cy - r.top - r.height / 2;
+      const old = Z.z; Z.z = factor === 0 ? 1 : Math.min(5, Math.max(1, Z.z * factor));
+      const k = Z.z / old;
+      Z.x = ox - (ox - Z.x) * k; Z.y = oy - (oy - Z.y) * k;
+    }
+    apply(false);
+    app.querySelectorAll("[data-zoom]").forEach((b) => b.addEventListener("click", () => { zoomAt(Number(b.dataset.zoom)); apply(true); }));
+    frame.addEventListener("wheel", (e) => { e.preventDefault(); zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX, e.clientY); apply(false); }, { passive: false });
+    frame.addEventListener("dblclick", (e) => { zoomAt(Z.z > 1 ? 0 : 2.5, e.clientX, e.clientY); apply(true); });
+    const pts = new Map(); let last = null, pinch = null, tapAt = 0, moved = false;
+    frame.addEventListener("pointerdown", (e) => {
+      frame.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = false;
+      if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: Z.z }; }
+      last = { x: e.clientX, y: e.clientY };
+    });
+    frame.addEventListener("pointermove", (e) => {
+      if (!pts.has(e.pointerId)) return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size === 2 && pinch) {
+        const [a, b] = [...pts.values()];
+        const target = pinch.z * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d;
+        zoomAt(target / Z.z, (a.x + b.x) / 2, (a.y + b.y) / 2); apply(false); moved = true;
+      } else if (pts.size === 1 && last) {
+        const dx = e.clientX - last.x, dy = e.clientY - last.y;
+        if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+        if (Z.z > 1) { Z.x += dx; Z.y += dy; apply(false); }
+        last = { x: e.clientX, y: e.clientY };
+      }
+    });
+    const end = (e) => {
+      const start = last;
+      pts.delete(e.pointerId); if (pts.size < 2) pinch = null;
+      if (e.pointerType === "touch" && !moved && pts.size === 0) {
+        const now = Date.now();
+        if (now - tapAt < 300) { zoomAt(Z.z > 1 ? 0 : 2.5, e.clientX, e.clientY); apply(true); tapAt = 0; } else tapAt = now;
+      }
+      // A quick swipe at normal zoom turns around.
+      if (Z.z === 1 && e.pointerType === "touch" && swipe && pts.size === 0) {
+        const dx = e.clientX - swipe.x;
+        if (Math.abs(dx) > 60 && Math.abs(e.clientY - swipe.y) < 60) turn(dx < 0 ? 1 : -1);
+      }
+      if (pts.size === 0) swipe = null;
+      void start;
+    };
+    let swipe = null;
+    frame.addEventListener("pointerdown", (e) => { if (pts.size === 1) swipe = { x: e.clientX, y: e.clientY }; });
+    frame.addEventListener("pointerup", end);
+    frame.addEventListener("pointercancel", (e) => { pts.delete(e.pointerId); pinch = null; swipe = null; });
+  }
+
+  // Keyboard: ← → turn around, + − zoom, 0 resets.
+  document.addEventListener("keydown", (e) => {
+    if (!round || round.locked || !app.querySelector(".photo-frame")) return;
+    if (e.target && e.target.id === "year") return;
+    if (e.key === "ArrowLeft" && !round.inside) turn(-1);
+    else if (e.key === "ArrowRight" && !round.inside) turn(1);
+    else if (e.key === "+" || e.key === "=") app.querySelector('[data-zoom="1.5"]').click();
+    else if (e.key === "-") app.querySelector('[data-zoom="0.6667"]').click();
+    else if (e.key === "0") { const b = app.querySelector('[data-zoom="0"]'); if (b) b.click(); }
+  });
 
   function lockIn() {
     if (!round || round.locked) return;

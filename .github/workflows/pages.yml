@@ -7,6 +7,10 @@ on:
   push:
     branches: [main, stg]
   workflow_dispatch:
+  # Pushes made by Claude's GitHub connection do not start workflows,
+  # so the site also rebuilds itself every 30 minutes.
+  schedule:
+    - cron: "7,37 * * * *"
 
 permissions:
   contents: read

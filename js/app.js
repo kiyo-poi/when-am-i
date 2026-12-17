@@ -211,8 +211,8 @@
     if (interior) {
       const clues = interior.clues || [];
       const count = clues.filter((c, i) => round.found[interior.id + ":" + i]).length;
-      html += '<aside class="notebook"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2>Clue notebook</h2><span class="mono" style="color:var(--muted)">' + count + " / " + clues.length + "</span></div>" +
-        '<p style="margin:0;font-size:15px;line-height:1.5;color:var(--muted)">Tap the glowing spots to inspect objects in the photo.</p>' +
+      html += '<aside class="notebook"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2>Clue notebook</h2>' + (clues.length ? '<span class="mono" style="color:var(--muted)">' + count + " / " + clues.length + "</span>" : "") + "</div>" +
+        '<p style="margin:0;font-size:15px;line-height:1.5;color:var(--muted)">' + (clues.length ? "Tap the glowing spots to inspect objects in the photo." : "No marked clues in this room. Look closely at the furniture, the fittings and anything with writing on it.") + "</p>" +
         clues.map((c, i) => round.found[interior.id + ":" + i]
           ? '<div class="clue"><b>' + esc(c.title) + "</b><span>" + esc(c.note) + "</span></div>"
           : '<div class="clue missing"><b>Not found yet</b><span>Look around the room.</span></div>').join("") +
@@ -285,7 +285,11 @@
       "</div>" +
       '<aside class="result-side"><span class="eyebrow">Then</span><img src="' + esc(firstImg) + '" alt="' + esc(r.place) + ", " + r.year + '">' +
         (r.now && r.now.img ? '<span class="eyebrow" style="margin-top:8px">Now</span><img src="' + esc(r.now.img) + '" alt="' + esc(r.place) + ' today">' : "") +
-        '<p class="credit">' + esc(r.credit || "") + (r.license ? " · " + esc(r.license) : "") + (r.sourceUrl ? ' · <a href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener">Source</a>' : "") + (r.now && r.now.credit ? "<br>Today: " + esc(r.now.credit) : "") + "</p>" +
+        '<div class="credit"><span class="eyebrow">Photo credits</span>' +
+          ((r.credits && r.credits.length)
+            ? "<ul style=\"margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px\">" + r.credits.map((c) => "<li>" + (c.url ? '<a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.author || "Unknown") + "</a>" : esc(c.author || "Unknown")) + " · " + esc(c.license || "") + "</li>").join("") + "</ul>"
+            : "<p style=\"margin:8px 0 0\">" + esc(r.credit || "") + (r.license ? " · " + esc(r.license) : "") + (r.sourceUrl ? ' · <a href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener">Source</a>' : "") + "</p>") +
+          (r.now && r.now.credit ? "<p style=\"margin:8px 0 0\">Today: " + esc(r.now.credit) + "</p>" : "") + "</div>" +
       "</aside></section>";
     document.getElementById("next").addEventListener("click", () => {
       if (last) renderSummary(); else { game.index += 1; startRound(); }

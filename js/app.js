@@ -52,12 +52,99 @@
     return Math.round(s * (wentInside ? CFG.insideMaxRatio : 1));
   }
   function verdict(diff) {
-    if (diff === 0) return "Spot on — <em>exactly right.</em>";
-    if (diff <= 3) return "So close — <em>" + diff + " year" + (diff > 1 ? "s" : "") + " off.</em>";
-    if (diff <= 10) return "Not bad — <em>" + diff + " years off.</em>";
-    if (diff <= 25) return "Wrong decade — <em>" + diff + " years off.</em>";
-    return "Lost in time — <em>" + diff + " years off.</em>";
+    if (diff === 0) return t("v0");
+    if (diff <= 3) return t("v3", diff);
+    if (diff <= 10) return t("v10", diff);
+    if (diff <= 25) return t("v25", diff);
+    return t("vLost", diff);
   }
+
+  // ---------- language ----------
+  // The title "When Am I?" stays in English; everything you operate follows the chosen language.
+  let LANG = store.get("lang", (navigator.language || "").toLowerCase().indexOf("ja") === 0 ? "ja" : "en");
+  const TXT = {
+    en: {
+      tagline: "A time-travel guessing game", wake: "You wake up. You know where. But not when.",
+      lead: "Walk the streets, step inside buildings, collect clues — then guess the year. The closer you get, the more you score.",
+      archive: (n) => n + " places in the archive · photos from open archives, credited after each round",
+      chooseMode: "Choose a mode", daily: "Daily Jump", free: "Free Play", expert: "Expert: Recent Streets", expertShort: "Expert",
+      dailySub: (n) => n + " rounds, same for everyone, once a day", playedToday: (p) => "Played today: " + p + " pts. Back tomorrow.",
+      freeSub: (n) => n + " random places, any era", soon: "Coming soon", expertSub: "2013 onward. Spot the tiny changes in signs and cars",
+      bestRuns: "Your best runs", noRuns: "No runs yet. Take your first jump.",
+      landing: (pl) => "Landing in " + pl + "…", fromSky: (pl) => "Seen from the sky: " + pl,
+      altInside: (l) => "Inside: " + (l || "a building"), altStreet: (pl) => "Street view in " + pl,
+      zoom: "Zoom", zoomIn: "Zoom in", zoomOut: "Zoom out", zoomReset: "Reset zoom",
+      backStreet: "Back to the street", insideMax: (p) => "Inside · max " + p + "% points",
+      youAreIn: "You are in", noIdea: "When? No idea.",
+      walkLeft: "Walk left", round: "Round", time: "Time", score: "Score",
+      depth: "How deep you are", sky: "From the sky", done: "done", street: "On the street", inside: "Inside", max: "max",
+      depthNote: (m) => "Go deeper for more clues — but fewer points. Roam up to " + m + " m from where you landed.",
+      stepInside: "Step inside", turnL: "Turn left", turnR: "Turn right", looking: (i, n) => "Looking around · " + i + " / " + n,
+      walk: "Walk", walkM: (m) => "Walk " + m + " metres", turnToLook: "Turn around to look", nowhere: "Nowhere else to walk here",
+      lookCloser: "Look closer", slide: "Slide to pick a year", lock: "Lock it in",
+      notebook: "Clue notebook", tapSpots: "Tap the glowing spots to inspect objects in the photo.",
+      noClues: "No marked clues in this room. Look closely at the furniture, the fittings and anything with writing on it.",
+      notFound: "Not found yet", lookRoom: "Look around the room.", creditsLater: "Photo credits are shown after you answer.",
+      v0: "Spot on — <em>exactly right.</em>", v3: (d) => "So close — <em>" + d + " year" + (d > 1 ? "s" : "") + " off.</em>",
+      v10: (d) => "Not bad — <em>" + d + " years off.</em>", v25: (d) => "Wrong decade — <em>" + d + " years off.</em>",
+      vLost: (d) => "Lost in time — <em>" + d + " years off.</em>",
+      total: "Total", yourGuess: "Your guess", itWas: "It was", points: "Points",
+      of5000: (inside) => "of 5,000" + (inside ? " · went inside, max 70%" : " · street only"),
+      giveaways: "The giveaways", finalScore: "See final score", nextJump: "Next jump", then: "Then", now: "Now",
+      today: (pl) => pl + " today", credits: "Photo credits", unknown: "Unknown", source: "Source",
+      scored: (a, b) => "You scored <em>" + a + "</em> of " + b + ".", share: "Share result", home: "Back to title",
+      copied: "Copied to clipboard.", exact: "exact", off: (d) => d + "y off",
+      servicing: "The time machine is being serviced. Please come back soon.", langBtn: "日本語",
+      dragHint: "Drag to look around · scroll or pinch to zoom"
+    },
+    ja: {
+      tagline: "タイムスリップ年代当てゲーム", wake: "目が覚めた。場所はわかる。でも、いつなのかがわからない。",
+      lead: "街を歩き、建物に入り、手がかりを集めて、今が何年かを当てよう。近いほど高得点。",
+      archive: (n) => "収録 " + n + " か所 · 写真はオープンな写真アーカイブから（出典は各ラウンド後に表示）",
+      chooseMode: "モードを選ぶ", daily: "今日のジャンプ", free: "フリープレイ", expert: "上級：最近の街角", expertShort: "上級",
+      dailySub: (n) => "全員共通の " + n + " 問・1日1回", playedToday: (p) => "今日のスコア：" + p + " 点。また明日。",
+      freeSub: (n) => "ランダムな " + n + " か所・年代は問わない", soon: "準備中", expertSub: "2013年以降。看板や車の小さな違いを見抜け",
+      bestRuns: "自己ベスト", noRuns: "まだ記録はありません。最初のジャンプへ。",
+      landing: (pl) => pl + " に着地中…", fromSky: (pl) => "上空から見た " + pl,
+      altInside: (l) => "建物の中：" + (l || "建物"), altStreet: (pl) => pl + " の街並み",
+      zoom: "ズーム", zoomIn: "拡大", zoomOut: "縮小", zoomReset: "ズームを戻す",
+      backStreet: "通りに戻る", insideMax: (p) => "建物の中 · 最大 " + p + "% の得点",
+      youAreIn: "現在地", noIdea: "いつ？ さっぱり。",
+      walkLeft: "歩ける残り", round: "ラウンド", time: "残り時間", score: "スコア",
+      depth: "どこまで入り込んだか", sky: "上空", done: "済", street: "通り", inside: "建物の中", max: "最大",
+      depthNote: (m) => "奥に入るほど手がかりは増えるけど、得点は下がる。着地点から " + m + "m まで歩ける。",
+      stepInside: "中に入る", turnL: "左を向く", turnR: "右を向く", looking: (i, n) => "見回し中 · " + i + " / " + n,
+      walk: "歩く", walkM: (m) => m + "m 歩く", turnToLook: "左右を向いて見回そう", nowhere: "ここから先には歩けない",
+      lookCloser: "よく見る", slide: "スライドで年を選ぶ", lock: "この年で決定",
+      notebook: "手がかりメモ", tapSpots: "光っている所をタップして、写真の中の物を調べよう。",
+      noClues: "この部屋には印の付いた手がかりはありません。家具や設備、文字が書かれた物をよく見よう。",
+      notFound: "まだ見つけていない", lookRoom: "部屋を見回してみよう。", creditsLater: "写真の出典は回答のあとに表示されます。",
+      v0: "ドンピシャ — <em>大正解！</em>", v3: (d) => "おしい — <em>" + d + " 年のズレ。</em>",
+      v10: (d) => "なかなか — <em>" + d + " 年のズレ。</em>", v25: (d) => "年代ちがい — <em>" + d + " 年のズレ。</em>",
+      vLost: (d) => "時の迷子 — <em>" + d + " 年のズレ。</em>",
+      total: "合計", yourGuess: "あなたの答え", itWas: "正解", points: "得点",
+      of5000: (inside) => "5,000点中" + (inside ? " · 建物に入ったので最大70%" : " · 通りだけで回答"),
+      giveaways: "決め手になった手がかり", finalScore: "最終スコアを見る", nextJump: "次のジャンプへ", then: "当時", now: "現在",
+      today: (pl) => "現在の " + pl, credits: "写真の出典", unknown: "不明", source: "出典",
+      scored: (a, b) => b + " 点中 <em>" + a + "</em> 点！", share: "結果をシェア", home: "タイトルに戻る",
+      copied: "クリップボードにコピーしました。", exact: "ピッタリ", off: (d) => d + "年ズレ",
+      servicing: "タイムマシンは整備中です。少し時間をおいてまた来てください。", langBtn: "English",
+      dragHint: "ドラッグで見回す · ホイールやピンチで拡大"
+    }
+  };
+  const PLACE_JA = { "Amsterdam": "アムステルダム", "Auckland": "オークランド", "Berlin": "ベルリン", "Buenos Aires": "ブエノスアイレス", "Copenhagen": "コペンハーゲン", "Dresden": "ドレスデン", "Dublin": "ダブリン", "Edinburgh": "エディンバラ", "Helsinki": "ヘルシンキ", "London": "ロンドン", "Melbourne": "メルボルン", "Montevideo": "モンテビデオ", "New York": "ニューヨーク", "Oslo": "オスロ", "Paris": "パリ", "Rotterdam": "ロッテルダム", "San Francisco": "サンフランシスコ", "Seoul": "ソウル", "Sydney": "シドニー", "Taipei": "台北", "The Hague": "ハーグ", "Tokyo": "東京", "Zurich": "チューリッヒ", "Stockholm": "ストックホルム", "Warsaw": "ワルシャワ" };
+  const COUNTRY_JA = { "Netherlands": "オランダ", "New Zealand": "ニュージーランド", "Germany": "ドイツ", "Argentina": "アルゼンチン", "Denmark": "デンマーク", "Ireland": "アイルランド", "United Kingdom": "イギリス", "Finland": "フィンランド", "Australia": "オーストラリア", "Uruguay": "ウルグアイ", "United States": "アメリカ", "Norway": "ノルウェー", "France": "フランス", "South Korea": "韓国", "Taiwan": "台湾", "Japan": "日本", "Switzerland": "スイス", "Sweden": "スウェーデン", "Poland": "ポーランド" };
+  function t(key) {
+    const v = (TXT[LANG] && TXT[LANG][key] !== undefined) ? TXT[LANG][key] : TXT.en[key];
+    return typeof v === "function" ? v.apply(null, Array.prototype.slice.call(arguments, 1)) : v;
+  }
+  const placeName = (pl) => LANG === "ja" ? (PLACE_JA[pl] || pl) : pl;
+  const countryName = (c) => LANG === "ja" ? (COUNTRY_JA[c] || c) : c;
+  const where = (r) => LANG === "ja"
+    ? placeName(r.place) + (r.country ? "（" + countryName(r.country) + "）" : "")
+    : r.place + (r.country ? ", " + r.country : "");
+  function setLang(l) { LANG = l; store.set("lang", l); document.documentElement.lang = l; }
+  document.documentElement.lang = LANG;
 
   const icon = {
     pin: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6EC5D6" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
@@ -85,31 +172,32 @@
     const expertCount = ROUNDS.filter((r) => r.year >= 2013).length;
     const best = store.get("best", []);
     app.innerHTML =
-      '<section class="title">' +
+      '<section class="title"><button class="lang-btn" id="lang">' + t("langBtn") + "</button>" +
         '<div class="title-left">' +
-          '<div class="eyebrow mono" style="display:flex;gap:12px;align-items:center;letter-spacing:.2em">' + icon.clock + " A time-travel guessing game</div>" +
+          '<div class="eyebrow mono" style="display:flex;gap:12px;align-items:center;letter-spacing:.2em">' + icon.clock + "" + " " + t("tagline") + "</div>" +
           '<div style="display:flex;flex-direction:column;gap:20px">' +
-            '<p style="margin:0;font-size:20px;color:var(--muted)">You wake up. You know where. But not when.</p>' +
+            '<p style="margin:0;font-size:20px;color:var(--muted)">' + t("wake") + '</p>' +
             "<h1>When<br>Am I?</h1>" +
-            '<p class="lead">Walk the streets, step inside buildings, collect clues — then guess the year. The closer you get, the more you score.</p>' +
+            '<p class="lead">' + t("lead") + '</p>' +
           "</div>" +
-          '<p style="margin:0;font-size:14px;color:var(--muted)">' + ROUNDS.length + " places in the archive · photos from open archives, credited after each round</p>" +
+          '<p style="margin:0;font-size:14px;color:var(--muted)">' + t("archive", ROUNDS.length) + "</p>" +
         "</div>" +
         '<div class="title-right">' +
-          '<h2 class="eyebrow" style="margin:0 0 8px">Choose a mode</h2>' +
-          '<button class="mode primary" data-mode="daily"' + (playedToday ? " disabled" : "") + '><div><strong>Daily Jump</strong><span>' +
-            (playedToday ? "Played today: " + fmt(daily.total) + " pts. Back tomorrow." : CFG.roundsPerGame + " rounds, same for everyone, once a day") +
+          '<h2 class="eyebrow" style="margin:0 0 8px"' + ">" + t("chooseMode") + "<" + '/h2>' +
+          '<button class="mode primary" data-mode="daily"' + (playedToday ? " disabled" : "") + '><div>' + "<strong>" + t("daily") + "</strong>" + '<span>' +
+            (playedToday ? t("playedToday", fmt(daily.total)) : t("dailySub", CFG.roundsPerGame)) +
           '</span></div>' + icon.arrow(90) + "</button>" +
-          '<button class="mode" data-mode="free"><div><strong>Free Play</strong><span>' + CFG.roundsPerGame + " random places, any era</span></div></button>" +
-          '<button class="mode" data-mode="expert"' + (expertCount < 1 ? " disabled" : "") + '><div><strong>Expert: Recent Streets</strong><span>' +
-            (expertCount < 1 ? "Coming soon" : "2013 onward. Spot the tiny changes in signs and cars") + "</span></div></button>" +
-          '<div class="board"><div class="board-row" style="font-size:14px;color:var(--muted)"><span>Your best runs</span></div>' +
-            (best.length ? best.slice(0, 3).map((b, i) => '<div class="board-row"><span><span class="mono" style="color:var(--amber);margin-right:12px">0' + (i + 1) + "</span>" + esc(b.mode) + " · " + esc(b.date) + '</span><span class="mono">' + fmt(b.total) + "</span></div>").join("")
-              : '<div style="color:var(--muted);font-size:15px">No runs yet. Take your first jump.</div>') +
+          '<button class="mode" data-mode="free"><div><strong>' + t("free") + "</strong><span>" + t("freeSub", CFG.roundsPerGame) + "</span></div></button>" +
+          '<button class="mode" data-mode="expert"' + (expertCount < 1 ? " disabled" : "") + '><div>' + "<strong>" + t("expert") + "</strong>" + '<span>' +
+            (expertCount < 1 ? t("soon") : t("expertSub")) + "</span></div></button>" +
+          '<div class="board"><div class="board-row" style="font-size:14px;color:var(--muted)">' + "<span>" + t("bestRuns") + "</span>" + '</div>' +
+            (best.length ? best.slice(0, 3).map((b, i) => '<div class="board-row"><span><span class="mono" style="color:var(--amber);margin-right:12px">0' + (i + 1) + "</span>" + esc(b.modeKey ? t(b.modeKey) : b.mode) + " · " + esc(b.date) + '</span><span class="mono">' + fmt(b.total) + "</span></div>").join("")
+              : '<div style="color:var(--muted);font-size:15px">' + t("noRuns") + '</div>') +
           "</div>" +
         "</div>" +
       "</section>";
     app.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => startGame(b.dataset.mode)));
+    document.getElementById("lang").addEventListener("click", () => { setLang(LANG === "ja" ? "en" : "ja"); renderTitle(); });
   }
 
   // ---------- game flow ----------
@@ -129,10 +217,10 @@
     round = {
       data: r, byId: byId, at: r.start || r.nodes[0].id, start: r.start || r.nodes[0].id,
       walked: 0, inside: null, wentInside: false, found: {}, guess: Math.min(CFG.maxYear, new Date().getFullYear()),
-      timeLeft: CFG.roundSeconds, locked: false, toast: "", zoom: { z: 1, x: 0, y: 0 }, turn: ""
+      timeLeft: CFG.roundSeconds, locked: false, toast: "", zoom: { z: 0, x: 0, y: 0 }, turn: ""
     };
     if (r.sky && r.sky.img && !reduceMotion()) {
-      app.innerHTML = '<div class="sky"><img src="' + esc(r.sky.img) + '" alt="Seen from the sky: ' + esc(r.place) + '"><p>Landing in ' + esc(r.place) + "…</p></div>";
+      app.innerHTML = '<div class="sky"><img src="' + esc(r.sky.img) + '" alt="' + esc(t("fromSky", placeName(r.place))) + '"><p>' + esc(t("landing", placeName(r.place))) + "</p></div>";
       setTimeout(beginPlay, 1700);
     } else beginPlay();
   }
@@ -170,7 +258,7 @@
     return spots.slice(0, 4).map((o) => Object.assign(o, { ok: o.d <= left && dist(start, o.nd) <= CFG.roamRadiusMeters }));
   }
   function setView(nodeId, dir) {
-    round.at = nodeId; round.turn = dir || ""; round.zoom = { z: 1, x: 0, y: 0 }; renderPlay();
+    round.at = nodeId; round.turn = dir || ""; round.zoom = { z: 0, x: 0, y: 0 }; renderPlay();
   }
   function turn(step) {
     const v = viewsHere();
@@ -187,79 +275,80 @@
     const interior = round.inside ? r.interiors.find((i) => i.id === round.inside) : null;
     const here = round.byId[round.at];
     const img = interior ? interior.img : here.img;
-    const alt = interior ? "Inside: " + (interior.label || "a building") : "Street view in " + r.place;
+    const alt = interior ? t("altInside", interior.label) : t("altStreet", placeName(r.place));
 
     let stage =
-      '<div class="photo-frame"><img class="photo' + (round.turn ? " turn-" + round.turn : "") + '" src="' + esc(round.zoom.z > 1.5 ? hiRes(img) : img) + '" alt="' + esc(alt) + '" draggable="false"></div>' +
-      '<div class="zoompad" role="group" aria-label="Zoom">' +
-        '<button class="zoom-btn" data-zoom="1.5" aria-label="Zoom in">+</button>' +
-        '<button class="zoom-btn" data-zoom="0.6667" aria-label="Zoom out">−</button>' +
-        '<button class="zoom-btn" data-zoom="0" aria-label="Reset zoom"' + (round.zoom.z > 1 ? "" : " hidden") + '>1×</button>' +
+      '<div class="photo-frame"><img class="photo' + (round.turn ? " turn-" + round.turn : "") + '" src="' + esc(img) + '" alt="' + esc(alt) + '" draggable="false"></div>' +
+      '<div class="zoompad" role="group" ' + 'aria-label="' + t("zoom") + '"' + '>' +
+        '<button class="zoom-btn" data-zoom="1.5" ' + 'aria-label="' + t("zoomIn") + '"' + '>+</button>' +
+        '<button class="zoom-btn" data-zoom="0.6667" ' + 'aria-label="' + t("zoomOut") + '"' + '>−</button>' +
+        '<button class="zoom-btn" data-zoom="0" ' + 'aria-label="' + t("zoomReset") + '"' + '' + (round.zoom.z > 1 ? "" : " hidden") + '>1×</button>' +
       "</div>" +
       '<div class="hud">' +
         '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
           (interior
-            ? '<button class="chip" id="leave" style="cursor:pointer">' + icon.back + " Back to the street</button>" +
-              '<span class="chip" style="border-color:var(--cyan);color:var(--cyan);font-weight:700">Inside · max ' + Math.round(CFG.insideMaxRatio * 100) + "% points</span>"
-            : '<span class="chip">' + icon.pin + " You are in <b>" + esc(r.place) + (r.country ? ", " + esc(r.country) : "") + "</b></span>" +
-              '<span class="chip when" style="color:var(--soft)">When? No idea.</span>') +
+            ? '<button class="chip" id="leave" style="cursor:pointer">' + icon.back + "" + " " + t("backStreet") + "</button>" +
+              '<span class="chip" style="border-color:var(--cyan);color:var(--cyan);font-weight:700">' + t("insideMax", Math.round(CFG.insideMaxRatio * 100)) + "</span>"
+            : '<span class="chip">' + icon.pin + " " + t("youAreIn") + " <b>" + esc(where(r)) + "</b></span>" +
+              '<span class="chip when" style="color:var(--soft)">' + t("noIdea") + '</span>') +
         "</div>" +
         '<div class="stats">' +
-          '<span class="stat walk"><span class="eyebrow">Walk left</span><b>' + left + ' m</b><span class="bar"><i style="width:' + pct + '%"></i></span></span>' +
-          '<span class="stat"><span class="eyebrow">Round</span><b>' + (game.index + 1) + " / " + game.rounds.length + "</b></span>" +
-          '<span class="stat"><span class="eyebrow">Time</span><b id="time">' + mmss(round.timeLeft) + "</b></span>" +
-          '<span class="stat"><span class="eyebrow">Score</span><b>' + fmt(totalSoFar) + "</b></span>" +
+          '<span class="stat walk">' + '<span class="eyebrow">' + t("walkLeft") + "</span>" + '<b>' + left + ' m</b><span class="bar"><i style="width:' + pct + '%"></i></span></span>' +
+          '<span class="stat">' + '<span class="eyebrow">' + t("round") + "</span>" + '<b>' + (game.index + 1) + " / " + game.rounds.length + "</b></span>" +
+          '<span class="stat">' + '<span class="eyebrow">' + t("time") + "</span>" + '<b id="time">' + mmss(round.timeLeft) + "</b></span>" +
+          '<span class="stat">' + '<span class="eyebrow">' + t("score") + "</span>" + '<b>' + fmt(totalSoFar) + "</b></span>" +
         "</div>" +
       "</div>";
 
     if (!interior) {
       stage +=
-        '<div class="depth"><span class="eyebrow">How deep you are</span>' +
-          '<div class="row done"><span>From the sky</span><span class="mono">done</span></div>' +
-          '<div class="row on"><span>On the street</span><span class="mono">' + (round.wentInside ? Math.round(CFG.insideMaxRatio * 100) : 100) + "%</span></div>" +
-          '<div class="row"><span>Inside</span><span class="mono">max ' + Math.round(CFG.insideMaxRatio * 100) + "%</span></div>" +
-          "<small>Go deeper for more clues — but fewer points. Roam up to " + CFG.roamRadiusMeters + " m from where you landed.</small>" +
+        '<div class="depth">' + '<span class="eyebrow">' + t("depth") + "</span>" + '' +
+          '<div class="row done">' + "<span>" + t("sky") + "</span>" + '' + '<span class="mono">' + t("done") + "</span>" + '</div>' +
+          '<div class="row on">' + "<span>" + t("street") + "</span>" + '<span class="mono">' + (round.wentInside ? Math.round(CFG.insideMaxRatio * 100) : 100) + "%</span></div>" +
+          '<div class="row">' + "<span>" + t("inside") + '</span><span class="mono">' + t("max") + " " + '' + Math.round(CFG.insideMaxRatio * 100) + "%</span></div>" +
+          "<small>" + t("depthNote", CFG.roamRadiusMeters) + "</small>" +
         "</div>";
       (r.doors || []).filter((d) => d.node === round.at).forEach((d) => {
-        stage += '<button class="enter" data-door="' + esc(d.interior) + '" style="left:' + clamp(d.x, 10, 90) + "%;top:" + clamp(d.y, 20, 70) + '%">' + icon.door + " " + esc(d.label || "Step inside") + "</button>";
+        stage += '<button class="enter" data-door="' + esc(d.interior) + '" style="left:' + clamp(d.x, 10, 90) + "%;top:" + clamp(d.y, 20, 70) + '%">' + icon.door + " " + esc(d.label || t("stepInside")) + "</button>";
       });
+      stage += '<span class="chip draghint">' + t("dragHint") + "</span>";
       const views = viewsHere();
       if (views.length > 1) {
         const vi = views.findIndex((nd) => nd.id === round.at) + 1;
-        stage += '<button class="turn-btn left" data-turn="-1" aria-label="Turn left">' + icon.arrow(-90) + "</button>" +
-          '<button class="turn-btn right" data-turn="1" aria-label="Turn right">' + icon.arrow(90) + "</button>" +
-          '<span class="chip lookchip">Looking around · ' + vi + " / " + views.length + "</span>";
+        stage += '<button class="turn-btn left" data-turn="-1" ' + 'aria-label="' + t("turnL") + '"' + '>' + icon.arrow(-90) + "</button>" +
+          '<button class="turn-btn right" data-turn="1" ' + 'aria-label="' + t("turnR") + '"' + '>' + icon.arrow(90) + "</button>" +
+          '<span class="chip lookchip">' + t("looking", vi, views.length) + "</span>";
       }
       const nb = neighbours();
-      stage += '<div class="walkpad" role="group" aria-label="Walk">' + (nb.length ? nb.map((o, i) =>
-        '<button class="round-btn" data-go="' + i + '"' + (o.ok ? "" : " disabled") + ' aria-label="Walk ' + Math.round(o.d) + ' metres">' + icon.arrow(o.ang) + "<span>" + Math.round(o.d) + "m</span></button>").join("")
-        : '<span class="chip" style="color:var(--muted)">' + (views.length > 1 ? "Turn around to look" : "Nowhere else to walk here") + "</span>") + "</div>";
+      stage += '<div class="walkpad" role="group" ' + 'aria-label="' + t("walk") + '">' + '' + (nb.length ? nb.map((o, i) =>
+        '<button class="round-btn" data-go="' + i + '"' + (o.ok ? "" : " disabled") + ' aria-label="' + t("walkM", Math.round(o.d)) + '">' + icon.arrow(o.ang) + "<span>" + Math.round(o.d) + "m</span></button>").join("")
+        : '<span class="chip" style="color:var(--muted)">' + (views.length > 1 ? t("turnToLook") : t("nowhere")) + "</span>") + "</div>";
       round._nb = nb;
     } else {
       (interior.clues || []).forEach((c, i) => {
         const on = !!round.found[interior.id + ":" + i];
-        stage += '<button class="spot' + (on ? " found" : "") + '" data-clue="' + i + '" style="left:' + clamp(c.x, 5, 95) + "%;top:" + clamp(c.y, 15, 75) + '%" aria-label="Look closer">' + (on ? "✓" : "+") + "</button>";
+        stage += '<button class="spot' + (on ? " found" : "") + '" data-clue="' + i + '" style="left:' + clamp(c.x, 5, 95) + "%;top:" + clamp(c.y, 15, 75) + '%" ' + 'aria-label="' + t("lookCloser") + '"' + '>' + (on ? "✓" : "+") + "</button>";
       });
     }
     if (round.toast) stage += '<div class="toast" role="status">' + esc(round.toast) + "</div>";
 
     stage +=
       '<div class="answer">' + flap(round.guess) +
-        '<div class="slider"><label for="year">Slide to pick a year</label>' +
+        '<div class="slider"><label for="year">' + t("slide") + '</label>' +
           '<input id="year" type="range" min="' + CFG.minYear + '" max="' + CFG.maxYear + '" step="1" value="' + round.guess + '">' + ticks() + "</div>" +
-        '<button class="btn btn-primary" id="lock">Lock it in</button>' +
+        '<button class="btn btn-primary" ' + 'id="lock">' + t("lock") + "<" + '/button>' +
       "</div>";
 
     let html = '<section class="play"><div class="stage">' + stage + "</div>";
     if (interior) {
       const clues = interior.clues || [];
       const count = clues.filter((c, i) => round.found[interior.id + ":" + i]).length;
-      html += '<aside class="notebook"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2>Clue notebook</h2>' + (clues.length ? '<span class="mono" style="color:var(--muted)">' + count + " / " + clues.length + "</span>" : "") + "</div>" +
-        '<p style="margin:0;font-size:15px;line-height:1.5;color:var(--muted)">' + (clues.length ? "Tap the glowing spots to inspect objects in the photo." : "No marked clues in this room. Look closely at the furniture, the fittings and anything with writing on it.") + "</p>" +
+      html += '<aside class="notebook"><div style="display:flex;justify-content:space-between;align-items:baseline">' + "<h2>" + t("notebook") + "</h2>" + '' + (clues.length ? '<span class="mono" style="color:var(--muted)">' + count + " / " + clues.length + "</span>" : "") + "</div>" +
+        '<p style="margin:0;font-size:15px;line-height:1.5;color:var(--muted)">' + (clues.length ? t("tapSpots") : t("noClues")) + "</p>" +
         clues.map((c, i) => round.found[interior.id + ":" + i]
           ? '<div class="clue"><b>' + esc(c.title) + "</b><span>" + esc(c.note) + "</span></div>"
-          : '<div class="clue missing"><b>Not found yet</b><span>Look around the room.</span></div>').join("") +
-        '<div class="credit">Photo credits are shown after you answer.</div></aside>';
+          : '<div class="clue missing">' + "<b>" + t("notFound") + "</b><span>" + t("lookRoom") + "</span>" + '</div>').join("") +
+        '<div class="credit">' + t("creditsLater") + '</div></aside>';
     }
     html += "</section>";
     app.innerHTML = html;
@@ -280,7 +369,7 @@
     app.querySelectorAll("[data-turn]").forEach((b) => b.addEventListener("click", () => turn(Number(b.dataset.turn))));
     setupZoom();
     app.querySelectorAll("[data-door]").forEach((b) => b.addEventListener("click", () => {
-      round.inside = b.dataset.door; round.wentInside = true; round.zoom = { z: 1, x: 0, y: 0 }; round.turn = "walk"; renderPlay();
+      round.inside = b.dataset.door; round.wentInside = true; round.zoom = { z: 0, x: 0, y: 0 }; round.turn = "walk"; renderPlay();
     }));
     const leave = document.getElementById("leave");
     if (leave) leave.addEventListener("click", () => { round.inside = null; setView(round.at, "walk"); });
@@ -297,16 +386,25 @@
     if (!img) return;
     const Z = round.zoom;
     const reset = app.querySelector('[data-zoom="0"]');
+    // The photo is laid out "contain"; z is a scale on top of that. "fill" is the z that covers the screen.
+    function shown() {
+      const fw = frame.clientWidth, fh = frame.clientHeight;
+      const iw = img.naturalWidth || fw, ih = img.naturalHeight || fh;
+      const k = Math.min(fw / iw, fh / ih);
+      return { fw: fw, fh: fh, dw: iw * k, dh: ih * k, fill: Math.max(fw / (iw * k), fh / (ih * k)) };
+    }
     function apply(anim) {
-      Z.z = Math.min(5, Math.max(1, Z.z));
+      const m = shown();
+      if (!Z.z) Z.z = m.fill;
+      Z.z = Math.min(6, Math.max(1, Z.z));
       if (Z.z === 1) { Z.x = 0; Z.y = 0; }
-      const mx = frame.clientWidth * (Z.z - 1) / 2, my = frame.clientHeight * (Z.z - 1) / 2;
+      const mx = Math.max(0, (m.dw * Z.z - m.fw) / 2), my = Math.max(0, (m.dh * Z.z - m.fh) / 2);
       Z.x = Math.min(mx, Math.max(-mx, Z.x)); Z.y = Math.min(my, Math.max(-my, Z.y));
       img.style.transition = anim ? "transform .2s ease" : "none";
       img.style.transform = "translate(" + Z.x + "px," + Z.y + "px) scale(" + Z.z + ")";
       frame.classList.toggle("zoomed", Z.z > 1);
-      if (reset) reset.hidden = Z.z <= 1;
-      if (Z.z > 1.5 && img.src.indexOf("width=1600") > -1) {
+      if (reset) reset.hidden = Math.abs(Z.z - m.fill) < 0.01;
+      if (Z.z > m.fill * 1.4 && img.src.indexOf("width=1600") > -1) {
         const big = new Image(); big.onload = () => { img.src = big.src; }; big.src = hiRes(img.src);
       }
     }
@@ -314,14 +412,14 @@
       const r = frame.getBoundingClientRect();
       const ox = cx === undefined ? 0 : cx - r.left - r.width / 2;
       const oy = cy === undefined ? 0 : cy - r.top - r.height / 2;
-      const old = Z.z; Z.z = factor === 0 ? 1 : Math.min(5, Math.max(1, Z.z * factor));
+      const old = Z.z; Z.z = factor === 0 ? shown().fill : Math.min(6, Math.max(1, Z.z * factor));
       const k = Z.z / old;
       Z.x = ox - (ox - Z.x) * k; Z.y = oy - (oy - Z.y) * k;
     }
-    apply(false);
+    if (img.complete && img.naturalWidth) apply(false); else { img.style.opacity = "0"; img.addEventListener("load", () => { img.style.opacity = ""; apply(false); }, { once: true }); }
     app.querySelectorAll("[data-zoom]").forEach((b) => b.addEventListener("click", () => { zoomAt(Number(b.dataset.zoom)); apply(true); }));
     frame.addEventListener("wheel", (e) => { e.preventDefault(); zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX, e.clientY); apply(false); }, { passive: false });
-    frame.addEventListener("dblclick", (e) => { zoomAt(Z.z > 1 ? 0 : 2.5, e.clientX, e.clientY); apply(true); });
+    frame.addEventListener("dblclick", (e) => { zoomAt(Z.z > shown().fill * 1.2 ? 0 : 2, e.clientX, e.clientY); apply(true); });
     const pts = new Map(); let last = null, pinch = null, tapAt = 0, moved = false;
     frame.addEventListener("pointerdown", (e) => {
       frame.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = false;
@@ -338,7 +436,7 @@
       } else if (pts.size === 1 && last) {
         const dx = e.clientX - last.x, dy = e.clientY - last.y;
         if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
-        if (Z.z > 1) { Z.x += dx; Z.y += dy; apply(false); }
+        Z.x += dx; Z.y += dy; apply(false);
         last = { x: e.clientX, y: e.clientY };
       }
     });
@@ -347,13 +445,10 @@
       pts.delete(e.pointerId); if (pts.size < 2) pinch = null;
       if (e.pointerType === "touch" && !moved && pts.size === 0) {
         const now = Date.now();
-        if (now - tapAt < 300) { zoomAt(Z.z > 1 ? 0 : 2.5, e.clientX, e.clientY); apply(true); tapAt = 0; } else tapAt = now;
+        if (now - tapAt < 300) { zoomAt(Z.z > shown().fill * 1.2 ? 0 : 2, e.clientX, e.clientY); apply(true); tapAt = 0; } else tapAt = now;
       }
       // A quick swipe at normal zoom turns around.
-      if (Z.z === 1 && e.pointerType === "touch" && swipe && pts.size === 0) {
-        const dx = e.clientX - swipe.x;
-        if (Math.abs(dx) > 60 && Math.abs(e.clientY - swipe.y) < 60) turn(dx < 0 ? 1 : -1);
-      }
+
       if (pts.size === 0) swipe = null;
       void start;
     };
@@ -399,26 +494,26 @@
     const firstImg = r.nodes[0].img;
     app.innerHTML =
       '<section class="result"><div class="result-main">' +
-        '<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap" class="eyebrow mono"><span>Round ' + (game.index + 1) + " / " + game.rounds.length + " · " + esc(r.place) + (r.country ? ", " + esc(r.country) : "") + "</span><span>Total " + fmt(total) + "</span></div>" +
+        '<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap" class="eyebrow mono"><span>' + t("round") + " " + (game.index + 1) + " / " + game.rounds.length + " · " + esc(where(r)) + "</span><span>" + t("total") + " " + fmt(total) + "</span></div>" +
         "<h1>" + verdict(res.diff) + "</h1>" +
         '<div class="nums">' +
-          '<div style="display:flex;flex-direction:column;gap:10px"><span class="eyebrow">Your guess</span>' + flap(res.guess) + "</div>" +
-          '<div style="display:flex;flex-direction:column;gap:10px"><span class="eyebrow">It was</span>' + flap(r.year, "actual") + "</div>" +
-          '<div class="points" style="margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:8px"><span class="eyebrow">Points</span><b>' + fmt(res.score) + '</b><span style="font-size:14px;color:var(--muted)">of 5,000' + (res.inside ? " · went inside, max 70%" : " · street only") + "</span></div>" +
+          '<div style="display:flex;flex-direction:column;gap:10px">' + '<span class="eyebrow">' + t("yourGuess") + "</span>" + '' + flap(res.guess) + "</div>" +
+          '<div style="display:flex;flex-direction:column;gap:10px">' + '<span class="eyebrow">' + t("itWas") + "</span>" + '' + flap(r.year, "actual") + "</div>" +
+          '<div class="points" style="margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:8px">' + '<span class="eyebrow">' + t("points") + "</span>" + '<b>' + fmt(res.score) + '</b><span style="font-size:14px;color:var(--muted)">' + t("of5000", res.inside) + "</span></div>" +
         "</div>" +
         '<div><div class="timeline" aria-hidden="true"><div class="track"></div><div class="gap" style="left:' + pos(lo) + ";width:calc(" + pos(hi) + " - " + pos(lo) + ')"></div>' +
           '<span class="pin" style="left:' + pos(r.year) + ';background:var(--cyan)"></span><span class="pin" style="left:' + pos(res.guess) + ';background:var(--amber)"></span></div>' + ticks() + "</div>" +
-        ((r.giveaways || []).length ? '<div style="display:flex;flex-direction:column;gap:10px"><span class="eyebrow">The giveaways</span><div class="pills">' +
+        ((r.giveaways || []).length ? '<div style="display:flex;flex-direction:column;gap:10px">' + '<span class="eyebrow">' + t("giveaways") + "</span>" + '<div class="pills">' +
           res.found.map((g) => '<span class="pill">' + esc(g) + "</span>").join("") +
           missed.map((g) => '<span class="pill missed">Missed: ' + esc(g) + "</span>").join("") + "</div></div>" : "") +
-        '<div class="actions"><button class="btn btn-primary" id="next">' + (last ? "See final score" : "Next jump") + "</button></div>" +
+        '<div class="actions"><button class="btn btn-primary" id="next">' + (last ? t("finalScore") : t("nextJump")) + "</button></div>" +
       "</div>" +
-      '<aside class="result-side"><span class="eyebrow">Then</span><img src="' + esc(firstImg) + '" alt="' + esc(r.place) + ", " + r.year + '">' +
-        (r.now && r.now.img ? '<span class="eyebrow" style="margin-top:8px">Now</span><img src="' + esc(r.now.img) + '" alt="' + esc(r.place) + ' today">' : "") +
-        '<div class="credit"><span class="eyebrow">Photo credits</span>' +
+      '<aside class="result-side">' + '<span class="eyebrow">' + t("then") + "</span>" + '<img src="' + esc(firstImg) + '" alt="' + esc(r.place) + ", " + r.year + '">' +
+        (r.now && r.now.img ? '' + '<span class="eyebrow" style="margin-top:8px">' + t("now") + "</span>" + '<img src="' + esc(r.now.img) + '" alt="' + esc(t("today", placeName(r.place))) + '">' : "") +
+        '<div class="credit">' + '<span class="eyebrow">' + t("credits") + "</span>" + '' +
           ((r.credits && r.credits.length)
-            ? "<ul style=\"margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px\">" + r.credits.map((c) => "<li>" + (c.url ? '<a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.author || "Unknown") + "</a>" : esc(c.author || "Unknown")) + " · " + esc(c.license || "") + "</li>").join("") + "</ul>"
-            : "<p style=\"margin:8px 0 0\">" + esc(r.credit || "") + (r.license ? " · " + esc(r.license) : "") + (r.sourceUrl ? ' · <a href="' + esc(r.sourceUrl) + '" target="_blank" rel="noopener">Source</a>' : "") + "</p>") +
+            ? "<ul style=\"margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px\">" + r.credits.map((c) => "<li>" + (c.url ? '<a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.author || t("unknown")) + "</a>" : esc(c.author || t("unknown"))) + " · " + esc(c.license || "") + "</li>").join("") + "</ul>"
+            : "<p style=\"margin:8px 0 0\">" + esc(r.credit || "") + (r.license ? " · " + esc(r.license) : "") + (r.sourceUrl ? ' · <a href="' + esc(r.sourceUrl) + '" target="_blank" ' + 'rel="noopener">' + t("source") + "</a>" + '' : "") + "</p>") +
           (r.now && r.now.credit ? "<p style=\"margin:8px 0 0\">Today: " + esc(r.now.credit) + "</p>" : "") + "</div>" +
       "</aside></section>";
     document.getElementById("next").addEventListener("click", () => {
@@ -430,22 +525,23 @@
   function renderSummary() {
     const total = game.results.reduce((a, b) => a + b.score, 0);
     const max = game.results.length * 5000;
-    const label = { daily: "Daily Jump", free: "Free Play", expert: "Expert" }[game.mode];
+    const modeKey = { daily: "daily", free: "free", expert: "expertShort" }[game.mode];
+    const label = t(modeKey);
     const date = todayKey();
     if (game.mode === "daily") store.set("daily", { date: date, total: total });
     const best = store.get("best", []);
-    best.push({ mode: label, date: date, total: total });
+    best.push({ mode: TXT.en[modeKey], modeKey: modeKey, date: date, total: total });
     best.sort((a, b) => b.total - a.total);
     store.set("best", best.slice(0, 10));
     const shareText = "When Am I? " + label + " " + date + " — " + fmt(total) + " / " + fmt(max) + "\n" +
-      game.results.map((x, i) => "R" + (i + 1) + ": " + (x.diff === 0 ? "exact" : x.diff + "y off")).join(" · ") + "\n" + location.href.split("#")[0];
+      game.results.map((x, i) => "R" + (i + 1) + ": " + (x.diff === 0 ? t("exact") : t("off", x.diff))).join(" · ") + "\n" + location.href.split("#")[0];
     app.innerHTML =
       '<section class="result"><div class="result-main">' +
         '<span class="eyebrow mono">' + esc(label) + " · " + date + "</span>" +
-        "<h1>You scored <em>" + fmt(total) + "</em> of " + fmt(max) + ".</h1>" +
+        "<h1>" + t("scored", fmt(total), fmt(max)) + "</h1>" +
         '<div class="summary-list">' + game.results.map((x, i) =>
-          '<div class="summary-row"><span class="mono" style="color:var(--amber)">' + (i + 1) + "</span><span>" + esc(x.place) + '</span><span class="mono">' + x.guess + '</span><span class="mono" style="color:var(--cyan)">' + x.year + '</span><span class="mono" style="text-align:right">' + fmt(x.score) + "</span></div>").join("") + "</div>" +
-        '<div class="actions"><button class="btn btn-primary" id="share">Share result</button><button class="btn btn-ghost" id="home">Back to title</button></div>' +
+          '<div class="summary-row"><span class="mono" style="color:var(--amber)">' + (i + 1) + "</span><span>" + esc(placeName(x.place)) + '</span><span class="mono">' + x.guess + '</span><span class="mono" style="color:var(--cyan)">' + x.year + '</span><span class="mono" style="text-align:right">' + fmt(x.score) + "</span></div>").join("") + "</div>" +
+        '<div class="actions"><button class="btn btn-primary" ' + 'id="share">' + t("share") + "<" + '/button><button class="btn btn-ghost" ' + 'id="home">' + t("home") + "<" + '/button></div>' +
         '<p id="shared" role="status" style="margin:0;color:var(--muted)"></p>' +
       "</div></section>";
     document.getElementById("home").addEventListener("click", renderTitle);
@@ -453,7 +549,7 @@
       const out = document.getElementById("shared");
       try {
         if (navigator.share) await navigator.share({ text: shareText });
-        else { await navigator.clipboard.writeText(shareText); out.textContent = "Copied to clipboard."; }
+        else { await navigator.clipboard.writeText(shareText); out.textContent = t("copied"); }
       } catch (e) { out.textContent = shareText; }
     });
   }
@@ -482,6 +578,6 @@
       renderTitle();
     })
     .catch((e) => {
-      app.innerHTML = '<section style="padding:64px 24px;max-width:640px;margin:0 auto"><h1 style="font-size:56px;margin:0 0 16px">When Am I?</h1><p style="font-size:19px;line-height:1.6;color:var(--soft)">The time machine is being serviced. Please come back soon.</p><p style="color:var(--muted);font-size:14px">(' + esc(e.message) + ")</p></section>";
+      app.innerHTML = '<section style="padding:64px 24px;max-width:640px;margin:0 auto"><h1 style="font-size:56px;margin:0 0 16px">When Am I?</h1><p style="font-size:19px;line-height:1.6;color:var(--soft)">' + t("servicing") + '</p><p style="color:var(--muted);font-size:14px">(' + esc(e.message) + ")</p></section>";
     });
 })();

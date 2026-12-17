@@ -28,6 +28,21 @@
     return a.slice(0, n);
   }
 
+  // Pick rounds from different decades first, so a game is not all recent photos.
+  function pickSpread(list, n, rand) {
+    const byDecade = {};
+    list.forEach((r) => { const d = Math.floor(r.year / 10) * 10; (byDecade[d] = byDecade[d] || []).push(r); });
+    const decades = pick(Object.keys(byDecade), Object.keys(byDecade).length, rand);
+    const buckets = decades.map((d) => pick(byDecade[d], byDecade[d].length, rand));
+    const out = [];
+    for (let i = 0; out.length < n && i < 1000; i++) {
+      const b = buckets[i % buckets.length];
+      if (b.length) out.push(b.shift());
+      if (buckets.every((x) => !x.length)) break;
+    }
+    return out;
+  }
+
   // Score: exact = 5000, within 2 years >= 4500, 25+ years = 0.
   function scoreFor(diff, wentInside) {
     let s;
@@ -104,7 +119,7 @@
     if (mode === "daily") rand = seededRandom("daily:" + todayKey());
     if (mode === "expert") pool = ROUNDS.filter((r) => r.year >= 2013);
     const n = Math.min(CFG.roundsPerGame, pool.length);
-    game = { mode: mode, rounds: pick(pool, n, rand), index: 0, results: [] };
+    game = { mode: mode, rounds: pickSpread(pool, n, rand), index: 0, results: [] };
     startRound();
   }
 

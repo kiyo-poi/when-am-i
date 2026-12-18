@@ -11,5 +11,7 @@ window.WHEN_AM_I_CONFIG = {
   minYear: 1900,
   maxYear: 2026,
   // Mapillary client token: read-only and meant to be public (it ships in the page, like a map key).
-  mapillaryToken: "MLY|41353878027543896|a1262c01c587d11e87523b56fc6c498c"
+  mapillaryToken: "MLY|41353878027543896|7618f7e39ace11a390a25be1c6b23087",
+  // 360° street rounds only exist from about 2013, so their slider is shorter.
+  panoMinYear: 2010
 };

@@ -549,6 +549,8 @@
         component: { cover: false, attribution: false, bearing: false, sequence: false, spatial: false, tag: false, popup: false, marker: false, slider: false, zoom: true, direction: true, keyboard: true, cache: true, image: true, pointer: true }
       });
       round.viewer = viewer;
+      window.addEventListener("resize", () => { if (round && round.viewer === viewer) viewer.resize(); });
+      setTimeout(() => { try { viewer.resize(); } catch (e) { /* removed */ } }, 300);
       // Only images from the answer year are reachable, so nobody can walk into another year.
       viewer.setFilter(["all", [">=", "capturedAt", Date.UTC(r.year, 0, 1)], ["<", "capturedAt", Date.UTC(r.year + 1, 0, 1)]]);
       const origin = { lat: r.lat, lon: r.lon };

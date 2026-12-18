@@ -9,5 +9,7 @@ window.WHEN_AM_I_CONFIG = {
   roamRadiusMeters: 200,
   insideMaxRatio: 0.7,
   minYear: 1900,
-  maxYear: 2026
+  maxYear: 2026,
+  // Mapillary client token: read-only and meant to be public (it ships in the page, like a map key).
+  mapillaryToken: "MLY|41353878027543896|a1262c01c587d11e87523b56fc6c498c"
 };

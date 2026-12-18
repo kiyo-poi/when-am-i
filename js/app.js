@@ -66,8 +66,8 @@
   const TXT = {
     en: {
       tagline: "A time-travel guessing game", wake: "You wake up. You know where. But not when.",
-      lead: "Walk real streets in 360°, read the signs, the cars and the shops — then guess the year. The closer you get, the more you score.",
-      archive: (n) => n + " places · street imagery from Mapillary, old photos from open archives",
+      lead: "Look down on a Japanese town from an old aerial photo and work out when it was taken. Open hints if you need them — each one costs points.",
+      archive: (n) => "Aerial photos: GSI Japan · street imagery: Mapillary · old photos: open archives",
       chooseMode: "Choose a mode", daily: "Daily Jump", free: "Free Play", expert: "Expert: Recent Streets", expertShort: "Expert",
       dailySub: (n) => n + " streets, same for everyone, once a day", playedToday: (p) => "Played today: " + p + " pts. Back tomorrow.",
       freeSub: (n) => n + " random streets, walk around in 360°",
@@ -98,6 +98,14 @@
       copied: "Copied to clipboard.", exact: "exact", off: (d) => d + "y off",
       servicing: "The time machine is being serviced. Please come back soon.", langBtn: "日本語",
       dragHint: "Drag to look around · scroll or pinch to zoom",
+      aerial: "Japan from Above", aerialSub: (n) => n + " aerial photos · pick the period · up to 5 hints",
+      street: "Street View (World)", streetSub: (n) => n + " streets abroad, walk around in 360°",
+      hZoomOut: "Zoom out", hToday: "Compare with today", hName: "Name the spot", hOther: "Another period", hNarrow: "Narrow it down",
+      maxNow: "Max points", pickEra: "Pick a period", lockEra: "Lock in this period", splitLabel: "Slide to compare",
+      thisPhoto: "This photo", gsiCredit: "Aerial photos: GSI Japan (地理院タイル)",
+      a0: () => "Spot on — <em>right period.</em>", a1: () => "So close — <em>one period off.</em>", a2: () => "Not bad — <em>two periods off.</em>", aLost: () => "Lost in time — <em>way off.</em>",
+      hintsUsed: (n) => n ? "of 5,000 · " + n + " hint" + (n > 1 ? "s" : "") + " used" : "of 5,000 · no hints", openGsi: "Open on the GSI map",
+      eraOff: (d) => d + " period" + (d > 1 ? "s" : "") + " off",
       panoHint: "Drag to look around · tap the arrows on the road to walk",
       tooFar: "That's as far as you can roam from where you landed.", noWalk: "You've used up your walk for this round.",
       panoLoading: "Loading the street…", panoFail: "This street could not be loaded. Lock in a guess to move on.",
@@ -105,8 +113,8 @@
     },
     ja: {
       tagline: "タイムスリップ年代当てゲーム", wake: "目が覚めた。場所はわかる。でも、いつなのかがわからない。",
-      lead: "本物の街を360°で歩き回り、看板・車・お店から、今が何年かを当てよう。近いほど高得点。",
-      archive: (n) => "収録 " + n + " か所 · 街の画像はMapillary、昔の写真はオープンな写真アーカイブから",
+      lead: "昔の航空写真で日本の街を上から見て、いつの時代かを当てよう。ヒントを開くほど点は下がる。",
+      archive: (n) => "航空写真：国土地理院 · ストリートビュー：Mapillary · 昔の写真：オープンな写真アーカイブ",
       chooseMode: "モードを選ぶ", daily: "今日のジャンプ", free: "フリープレイ", expert: "上級：最近の街角", expertShort: "上級",
       dailySub: (n) => "全員共通の " + n + " か所・1日1回", playedToday: (p) => "今日のスコア：" + p + " 点。また明日。",
       freeSub: (n) => "ランダムな " + n + " か所を360°で歩く",
@@ -137,6 +145,14 @@
       copied: "クリップボードにコピーしました。", exact: "ピッタリ", off: (d) => d + "年ズレ",
       servicing: "タイムマシンは整備中です。少し時間をおいてまた来てください。", langBtn: "English",
       dragHint: "ドラッグで見回す · ホイールやピンチで拡大",
+      aerial: "空から見る日本", aerialSub: (n) => "航空写真で " + n + " 問 · 時代を選ぶ · ヒントは5つまで",
+      street: "ストリートビュー（海外）", streetSub: (n) => "海外の街 " + n + " か所を360°で歩く",
+      hZoomOut: "引いて見る", hToday: "今と比べる", hName: "地点名", hOther: "別の時代", hNarrow: "選択肢をしぼる",
+      maxNow: "最大得点", pickEra: "時代を選ぶ", lockEra: "この時代で決定", splitLabel: "スライドで今と比べる",
+      thisPhoto: "この写真", gsiCredit: "出典：国土地理院（地理院タイル）",
+      a0: () => "ドンピシャ — <em>大正解！</em>", a1: () => "おしい — <em>1つ隣の時代。</em>", a2: () => "なかなか — <em>2つズレ。</em>", aLost: () => "時の迷子 — <em>大ハズレ。</em>",
+      hintsUsed: (n) => n ? "5,000点中 · ヒント " + n + " 個使用" : "5,000点中 · ヒントなし", openGsi: "地理院地図で開く",
+      eraOff: (d) => d + "時代ズレ",
       panoHint: "ドラッグで見回す · 道路の矢印をタップして歩く",
       tooFar: "着地点からはこれ以上離れられません。", noWalk: "このラウンドで歩ける距離を使い切りました。",
       panoLoading: "街を読み込み中…", panoFail: "この通りを読み込めませんでした。年を決めて次へ進んでください。",
@@ -199,7 +215,8 @@
           '<button class="mode primary" data-mode="daily"' + (playedToday ? " disabled" : "") + '><div>' + "<strong>" + t("daily") + "</strong>" + '<span>' +
             (playedToday ? t("playedToday", fmt(daily.total)) : t("dailySub", CFG.roundsPerGame)) +
           '</span></div>' + icon.arrow(90) + "</button>" +
-          '<button class="mode" data-mode="free"><div><strong>' + t("free") + "</strong><span>" + t("freeSub", CFG.roundsPerGame) + "</span></div></button>" +
+          '<button class="mode" data-mode="aerial"' + (AERIAL ? "" : " disabled") + '><div><strong>' + t("aerial") + "</strong><span>" + t("aerialSub", CFG.roundsPerGame) + "</span></div></button>" +
+          '<button class="mode" data-mode="street"' + (ROUNDS.some((r) => r.kind === "pano") ? "" : " disabled") + '><div><strong>' + t("street") + "</strong><span>" + t("streetSub", CFG.roundsPerGame) + "</span></div></button>" +
           '<button class="mode" data-mode="old"' + (oldCount < 1 ? " disabled" : "") + '><div>' + "<strong>" + t("old") + "</strong>" + '<span>' +
             (oldCount < 1 ? t("soon") : t("oldSub", CFG.roundsPerGame)) + "</span></div></button>" +
           '<div class="board"><div class="board-row" style="font-size:14px;color:var(--muted)">' + "<span>" + t("bestRuns") + "</span>" + '</div>' +
@@ -217,6 +234,11 @@
     let pool = ROUNDS;
     let rand = Math.random;
     if (mode === "daily") rand = seededRandom("daily:" + todayKey());
+    if ((mode === "daily" || mode === "aerial") && AERIAL) {
+      game = { mode: mode, rounds: makeAerialRounds(CFG.roundsPerGame, rand), index: 0, results: [] };
+      startRound();
+      return;
+    }
     const panos = ROUNDS.filter((r) => r.kind === "pano");
     if (mode === "old") pool = ROUNDS.filter((r) => r.kind !== "pano");
     else if (panos.length >= CFG.roundsPerGame) pool = panos;
@@ -227,6 +249,11 @@
 
   function startRound() {
     const r = game.rounds[game.index];
+    if (r.kind === "aerial") {
+      round = { data: r, aerial: true, hints: 0, choice: null, compare: "today", split: 50, z: 16, timeLeft: CFG.roundSeconds, locked: false };
+      beginPlay();
+      return;
+    }
     const byId = {}; (r.nodes || []).forEach((nd) => { byId[nd.id] = nd; });
     round = {
       data: r, byId: byId, at: r.start || r.nodes[0].id, start: r.start || r.nodes[0].id, pano: r.kind === "pano", viewer: null, last: null,
@@ -282,6 +309,7 @@
   }
 
   function renderPlay() {
+    if (round.aerial) return renderAerial();
     if (round.pano) return renderPano();
     const r = round.data;
     const totalSoFar = game.results.reduce((a, b) => a + b.score, 0);
@@ -570,6 +598,7 @@
   }
 
   function lockIn() {
+    if (round && round.aerial) return lockInAerial();
     if (!round || round.locked) return;
     round.locked = true; stopTimer();
     if (round.viewer) { try { round.viewer.remove(); } catch (e) { /* already gone */ } round.viewer = null; }
@@ -632,7 +661,7 @@
   function renderSummary() {
     const total = game.results.reduce((a, b) => a + b.score, 0);
     const max = game.results.length * 5000;
-    const modeKey = { daily: "daily", free: "free", old: "oldShort", expert: "expertShort" }[game.mode];
+    const modeKey = { daily: "daily", free: "free", aerial: "aerial", street: "street", old: "oldShort", expert: "expertShort" }[game.mode];
     const label = t(modeKey);
     const date = todayKey();
     if (game.mode === "daily") store.set("daily", { date: date, total: total });
@@ -641,13 +670,13 @@
     best.sort((a, b) => b.total - a.total);
     store.set("best", best.slice(0, 10));
     const shareText = "When Am I? " + label + " " + date + " — " + fmt(total) + " / " + fmt(max) + "\n" +
-      game.results.map((x, i) => "R" + (i + 1) + ": " + (x.diff === 0 ? t("exact") : t("off", x.diff))).join(" · ") + "\n" + location.href.split("#")[0];
+      game.results.map((x, i) => "R" + (i + 1) + ": " + (x.diff === 0 ? t("exact") : x.aerial ? t("eraOff", x.diff) : t("off", x.diff))).join(" · ") + "\n" + location.href.split("#")[0];
     app.innerHTML =
       '<section class="result"><div class="result-main">' +
         '<span class="eyebrow mono">' + esc(label) + " · " + date + "</span>" +
         "<h1>" + t("scored", fmt(total), fmt(max)) + "</h1>" +
         '<div class="summary-list">' + game.results.map((x, i) =>
-          '<div class="summary-row"><span class="mono" style="color:var(--amber)">' + (i + 1) + "</span><span>" + esc(placeName(x.place)) + '</span><span class="mono">' + x.guess + '</span><span class="mono" style="color:var(--cyan)">' + x.year + '</span><span class="mono" style="text-align:right">' + fmt(x.score) + "</span></div>").join("") + "</div>" +
+          '<div class="summary-row"><span class="mono" style="color:var(--amber)">' + (i + 1) + "</span><span>" + esc(x.aerial ? x.place : placeName(x.place)) + '</span><span class="mono">' + x.guess + '</span><span class="mono" style="color:var(--cyan)">' + x.year + '</span><span class="mono" style="text-align:right">' + fmt(x.score) + "</span></div>").join("") + "</div>" +
         '<div class="actions"><button class="btn btn-primary" ' + 'id="share">' + t("share") + "<" + '/button><button class="btn btn-ghost" ' + 'id="home">' + t("home") + "<" + '/button></div>' +
         '<p id="shared" role="status" style="margin:0;color:var(--muted)"></p>' +
       "</div></section>";
@@ -659,6 +688,225 @@
         else { await navigator.clipboard.writeText(shareText); out.textContent = t("copied"); }
       } catch (e) { out.textContent = shareText; }
     });
+  }
+
+  // ---------- Japan aerial photo rounds (GSI tiles) ----------
+  // A round = one spot + one photo period. The player sees the old photo from above and picks the period.
+  // Up to 5 hints can be opened; each one lowers the most the round can score.
+  let AERIAL = null;
+  const HINT_MAX = [5000, 4000, 3000, 2200, 1500];
+  const GSI = "https://cyberjapandata.gsi.go.jp/xyz/";
+  const eraIndex = (id) => AERIAL.eras.findIndex((e) => e.id === id);
+  const eraLabel = (id) => { const e = AERIAL.eras[eraIndex(id)]; return e ? (LANG === "ja" ? e.ja : e.en) : id; };
+  const spotName = (s) => LANG === "ja" ? s.ja : s.en;
+
+  function makeAerialRounds(n, rand) {
+    const used = {};
+    const out = [];
+    const eras = AERIAL.eras.map((e) => e.id);
+    for (let i = 0; i < n * 20 && out.length < n; i++) {
+      const era = eras[Math.floor(rand() * eras.length)];
+      // keep "today" rare: it is the easiest answer
+      if (era === "seamlessphoto" && rand() < 0.6) continue;
+      const spots = AERIAL.spots.filter((s) => s.eras.indexOf(era) > -1 && !used[s.id]);
+      if (!spots.length) continue;
+      const s = spots[Math.floor(rand() * spots.length)];
+      used[s.id] = true;
+      out.push({ kind: "aerial", id: s.id + ":" + era, spot: s, era: era, place: s.city });
+    }
+    return out;
+  }
+
+  // A tiny slippy-map: draws GSI tiles for one or two layers, drag to pan, fixed zoom steps.
+  function TileStage(el, lat, lon) {
+    const st = { z: 16, ox: 0, oy: 0, layers: [], split: 50 };
+    const PAD = 700;
+    function world(z) {
+      const s = 256 * Math.pow(2, z);
+      return { x: (lon + 180) / 360 * s, y: (1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2 * s };
+    }
+    function draw() {
+      const w = el.clientWidth, h = el.clientHeight, c = world(st.z);
+      const left = c.x - w / 2 - PAD, top = c.y - h / 2 - PAD, right = c.x + w / 2 + PAD, bottom = c.y + h / 2 + PAD;
+      const x0 = Math.floor(left / 256), x1 = Math.floor(right / 256), y0 = Math.floor(top / 256), y1 = Math.floor(bottom / 256);
+      let html = "";
+      st.layers.forEach((L, li) => {
+        const e = AERIAL.eras[eraIndex(L.id)];
+        const z = Math.min(st.z, e.maxZoom);
+        const scale = Math.pow(2, st.z - z);
+        let tiles = "";
+        for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) {
+          const tx = Math.floor(x / scale), ty = Math.floor(y / scale);
+          // when the layer stops at a lower zoom, show its tile stretched (one tile covers scale×scale)
+          if (scale > 1 && (x % scale !== 0 || y % scale !== 0)) continue;
+          const px = x * 256 - (c.x - w / 2), py = y * 256 - (c.y - h / 2);
+          tiles += '<img alt="" draggable="false" src="' + GSI + e.id + "/" + z + "/" + tx + "/" + ty + "." + e.ext + '" style="left:' + px + "px;top:" + py + "px;width:" + (256 * scale) + "px;height:" + (256 * scale) + 'px">';
+        }
+        const clip = li === 1 ? ' style="clip-path:inset(0 0 0 ' + st.split + '%)"' : "";
+        html += '<div class="aer-layer"' + clip + '><div class="aer-move">' + tiles + "</div></div>";
+      });
+      el.querySelector(".aer-layers").innerHTML = html;
+      move();
+    }
+    function clampPan() { st.ox = Math.max(-PAD, Math.min(PAD, st.ox)); st.oy = Math.max(-PAD, Math.min(PAD, st.oy)); }
+    function move() {
+      clampPan();
+      el.querySelectorAll(".aer-move").forEach((m) => { m.style.transform = "translate(" + st.ox + "px," + st.oy + "px)"; });
+    }
+    let last = null; const pts = new Map(); let pinch = null;
+    el.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button,input,a")) return;
+      el.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); last = { x: e.clientX, y: e.clientY };
+      if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a.x - b.x, a.y - b.y); }
+    });
+    el.addEventListener("pointermove", (e) => {
+      if (!pts.has(e.pointerId)) return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size === 2 && pinch) {
+        const [a, b] = [...pts.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d / pinch > 1.6) { api.zoomBy(1); pinch = d; } else if (d / pinch < 0.62) { api.zoomBy(-1); pinch = d; }
+        return;
+      }
+      if (!last) return;
+      st.ox += e.clientX - last.x; st.oy += e.clientY - last.y; last = { x: e.clientX, y: e.clientY }; move();
+    });
+    const up = (e) => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) last = null; };
+    el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+    el.addEventListener("wheel", (e) => { e.preventDefault(); api.zoomBy(e.deltaY < 0 ? 1 : -1); }, { passive: false });
+    const api = {
+      minZ: 16, maxZ: 17,
+      set(layers, z) { st.layers = layers; if (z) st.z = z; draw(); },
+      zoomBy(d) { const nz = Math.max(api.minZ, Math.min(api.maxZ, st.z + d)); if (nz === st.z) return; const k = Math.pow(2, nz - st.z); st.ox *= k; st.oy *= k; st.z = nz; draw(); if (api.onZoom) api.onZoom(st.z); },
+      setSplit(p) { st.split = p; const l = el.querySelectorAll(".aer-layer")[1]; if (l) l.style.clipPath = "inset(0 0 0 " + p + "%)"; },
+      get z() { return st.z; },
+      redraw: draw
+    };
+    window.addEventListener("resize", () => { if (document.body.contains(el)) draw(); });
+    return api;
+  }
+
+  function neighbourEra(r) {
+    const i = eraIndex(r.era);
+    const options = r.spot.eras.filter((id) => id !== r.era && id !== "seamlessphoto")
+      .sort((a, b) => Math.abs(eraIndex(a) - i) - Math.abs(eraIndex(b) - i));
+    // not the closest one (that would nearly give it away): the second closest, else the closest
+    return options[1] || options[0] || null;
+  }
+
+  function renderAerial() {
+    const r = round.data;
+    const totalSoFar = game.results.reduce((a, b) => a + b.score, 0);
+    const h = round.hints;
+    const nb = neighbourEra(r);
+    const hintDefs = [
+      { k: "hZoomOut", on: h >= 1 },
+      { k: "hToday", on: h >= 2 },
+      { k: "hName", on: h >= 3 },
+      { k: "hOther", on: h >= 4, dis: !nb },
+      { k: "hNarrow", on: h >= 5 }
+    ];
+    const cityLine = h >= 3 ? esc(placeName(r.spot.city)) + " · " + esc(spotName(r.spot)) : esc(placeName(r.spot.city)) + (LANG === "ja" ? " のどこか" : ", somewhere");
+    app.innerHTML = '<section class="play aerial"><div class="stage">' +
+      '<div class="aer" id="aer"><div class="aer-layers"></div>' +
+        (h >= 2 ? '<div class="aer-split"><input id="split" type="range" min="0" max="100" value="' + round.split + '" aria-label="' + esc(t("splitLabel")) + '"></div>' +
+          '<span class="chip aer-tag left">' + esc(t("thisPhoto")) + '</span><span class="chip aer-tag right">' + esc(round.compare === "today" ? eraLabel("seamlessphoto") : eraLabel(round.compare)) + "</span>" : "") +
+      "</div>" +
+      '<div class="hud">' +
+        '<div style="display:flex;gap:10px;flex-wrap:wrap"><span class="chip">' + icon.pin + " " + t("youAreIn") + " <b>" + cityLine + "</b></span></div>" +
+        '<div class="stats">' +
+          '<span class="stat"><span class="eyebrow">' + t("maxNow") + "</span><b>" + fmt(HINT_MAX[Math.min(h, 4)]) + "</b></span>" +
+          '<span class="stat"><span class="eyebrow">' + t("round") + "</span><b>" + (game.index + 1) + " / " + game.rounds.length + "</b></span>" +
+          '<span class="stat"><span class="eyebrow">' + t("time") + '</span><b id="time">' + mmss(round.timeLeft) + "</b></span>" +
+          '<span class="stat"><span class="eyebrow">' + t("score") + "</span><b>" + fmt(totalSoFar) + "</b></span>" +
+        "</div>" +
+      "</div>" +
+      '<div class="zoompad"><button class="zoom-btn" id="zin" aria-label="' + t("zoomIn") + '">+</button><button class="zoom-btn" id="zout" aria-label="' + t("zoomOut") + '">−</button></div>' +
+      '<a class="gsi-credit" href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">' + t("gsiCredit") + "</a>" +
+      '<div class="answer aer-answer">' +
+        '<div class="hints">' + hintDefs.map((d, i) =>
+          '<button class="hint' + (d.on ? " on" : "") + '" data-hint="' + (i + 1) + '"' + (d.on || d.dis || i !== h ? " disabled" : "") + ">" +
+            '<span class="mono">' + (i + 1) + "</span>" + esc(t(d.k)) + "</button>").join("") + "</div>" +
+        '<div class="eras" role="radiogroup" aria-label="' + esc(t("pickEra")) + '">' + AERIAL.eras.map((e) =>
+          '<button class="era' + (round.choice === e.id ? " picked" : "") + '" role="radio" aria-checked="' + (round.choice === e.id) + '" data-era="' + e.id + '"' + (h >= 5 && Math.abs(eraIndex(e.id) - eraIndex(r.era)) > 2 ? " disabled" : "") + ">" + esc(LANG === "ja" ? e.ja : e.en) + "</button>").join("") + "</div>" +
+        '<button class="btn btn-primary" id="lock"' + (round.choice ? "" : " disabled") + ">" + (round.choice ? t("lockEra") : t("pickEra")) + "</button>" +
+      "</div>" +
+      (h >= 5 ? "" : "") +
+      "</div></section>";
+
+    const el = document.getElementById("aer");
+    const stage = TileStage(el, r.spot.lat, r.spot.lon);
+    round.stage = stage;
+    stage.minZ = h >= 1 ? 13 : 16; stage.maxZ = 17;
+    const layers = [{ id: r.era }];
+    if (h >= 2) layers.push({ id: round.compare === "today" ? "seamlessphoto" : round.compare });
+    stage.set(layers, Math.max(stage.minZ, Math.min(stage.maxZ, round.z || 16)));
+    stage.onZoom = (z) => { round.z = z; };
+    if (h >= 2) {
+      stage.setSplit(round.split);
+      document.getElementById("split").addEventListener("input", (e) => { round.split = Number(e.target.value); stage.setSplit(round.split); });
+    }
+    document.getElementById("zin").addEventListener("click", () => stage.zoomBy(1));
+    document.getElementById("zout").addEventListener("click", () => stage.zoomBy(-1));
+    app.querySelectorAll("[data-hint]").forEach((b) => b.addEventListener("click", () => {
+      const n = Number(b.dataset.hint);
+      if (n !== round.hints + 1) return;
+      round.hints = n;
+      if (n === 1) round.z = 14;
+      if (n === 2) { round.compare = "today"; round.split = 50; }
+      if (n === 4 && nb) round.compare = nb;
+      renderAerial();
+    }));
+    app.querySelectorAll("[data-era]").forEach((b) => b.addEventListener("click", () => {
+      round.choice = b.dataset.era;
+      app.querySelectorAll("[data-era]").forEach((x) => { const on = x.dataset.era === round.choice; x.classList.toggle("picked", on); x.setAttribute("aria-checked", on); });
+      const lock = document.getElementById("lock"); lock.disabled = false; lock.textContent = t("lockEra");
+    }));
+    document.getElementById("lock").addEventListener("click", lockInAerial);
+  }
+
+  function aerialScore(d, hints) {
+    const base = [1, 0.5, 0.2][d] || 0;
+    return Math.round(HINT_MAX[Math.min(hints, 4)] * base);
+  }
+
+  function lockInAerial() {
+    if (!round || round.locked) return;
+    const r = round.data;
+    round.locked = true; stopTimer();
+    const d = round.choice ? Math.abs(eraIndex(round.choice) - eraIndex(r.era)) : 99;
+    const score = round.choice ? aerialScore(d, round.hints) : 0;
+    game.results.push({ place: spotName(r.spot), year: eraLabel(r.era), guess: round.choice ? eraLabel(round.choice) : "—", diff: d, eraDiff: d, score: score, hints: round.hints, aerial: true });
+    renderAerialResult();
+  }
+
+  function renderAerialResult() {
+    const r = round.data;
+    const res = game.results[game.results.length - 1];
+    const total = game.results.reduce((a, b) => a + b.score, 0);
+    const last = game.index >= game.rounds.length - 1;
+    const verdictKey = res.eraDiff === 0 ? "a0" : res.eraDiff === 1 ? "a1" : res.eraDiff === 2 ? "a2" : "aLost";
+    app.innerHTML =
+      '<section class="result"><div class="result-main">' +
+        '<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap" class="eyebrow mono"><span>' + t("round") + " " + (game.index + 1) + " / " + game.rounds.length + " · " + esc(placeName(r.spot.city)) + " · " + esc(spotName(r.spot)) + "</span><span>" + t("total") + " " + fmt(total) + "</span></div>" +
+        "<h1>" + t(verdictKey, res.eraDiff) + "</h1>" +
+        '<div class="nums">' +
+          '<div style="display:flex;flex-direction:column;gap:10px"><span class="eyebrow">' + t("yourGuess") + '</span><b class="era-big">' + esc(res.guess) + "</b></div>" +
+          '<div style="display:flex;flex-direction:column;gap:10px"><span class="eyebrow">' + t("itWas") + '</span><b class="era-big actual">' + esc(res.year) + "</b></div>" +
+          '<div class="points" style="margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:8px"><span class="eyebrow">' + t("points") + "</span><b>" + fmt(res.score) + '</b><span style="font-size:14px;color:var(--muted)">' + t("hintsUsed", res.hints) + "</span></div>" +
+        "</div>" +
+        '<div class="era-line">' + AERIAL.eras.map((e) =>
+          '<span class="' + (e.id === r.era ? "is-answer" : "") + (round.choice === e.id ? " is-guess" : "") + (r.spot.eras.indexOf(e.id) < 0 ? " none" : "") + '">' + esc(LANG === "ja" ? e.ja : e.en) + "</span>").join("") + "</div>" +
+        '<div class="actions"><button class="btn btn-primary" id="next">' + (last ? t("finalScore") : t("nextJump")) + "</button>" +
+          '<a class="btn btn-ghost" style="font-size:16px" href="https://maps.gsi.go.jp/#16/' + r.spot.lat + "/" + r.spot.lon + '/" target="_blank" rel="noopener">' + t("openGsi") + "</a></div>" +
+      "</div>" +
+      '<aside class="result-side"><span class="eyebrow">' + esc(eraLabel(r.era)) + '</span><div class="aer aer-mini" id="then"><div class="aer-layers"></div></div>' +
+        '<span class="eyebrow" style="margin-top:8px">' + esc(eraLabel("seamlessphoto")) + '</span><div class="aer aer-mini" id="now"><div class="aer-layers"></div></div>' +
+        '<div class="credit"><span class="eyebrow">' + t("credits") + '</span><p style="margin:8px 0 0"><a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">' + t("gsiCredit") + "</a></p></div>" +
+      "</aside></section>";
+    const a = TileStage(document.getElementById("then"), r.spot.lat, r.spot.lon); a.set([{ id: r.era }], 16);
+    const b = TileStage(document.getElementById("now"), r.spot.lat, r.spot.lon); b.set([{ id: "seamlessphoto" }], 16);
+    document.getElementById("next").addEventListener("click", () => { if (last) renderSummary(); else { game.index += 1; startRound(); } });
+    document.getElementById("next").focus();
   }
 
   // ---------- boot ----------
@@ -677,12 +925,14 @@
     .then((res) => { if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
     .then((data) => (data.rounds || []).filter(validRound));
 
-  loadRounds(CFG.roundsUrl)
+  const loadAerial = fetch(CFG.aerialUrl || "data/aerial.json", { cache: "no-cache" }).then((x) => x.ok ? x.json() : null).catch(() => null)
+    .then((a) => { if (a && a.eras && a.spots && a.spots.length) AERIAL = a; });
+  loadAerial.then(() => loadRounds(CFG.roundsUrl))
     .catch(() => [])
     .then((rounds) => (rounds.length || CFG.env === "prod" || !CFG.demoRoundsUrl) ? rounds : loadRounds(CFG.demoRoundsUrl))
     .then((rounds) => {
       ROUNDS = rounds;
-      if (!ROUNDS.length) throw new Error("no rounds yet");
+      if (!ROUNDS.length && !AERIAL) throw new Error("no rounds yet");
       renderTitle();
     })
     .catch((e) => {

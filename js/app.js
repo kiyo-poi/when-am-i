@@ -102,7 +102,7 @@
       street: "Street View (World)", streetSub: (n) => n + " streets abroad, walk around in 360°",
       hZoomOut: "Zoom out", hToday: "Compare with today", hName: "Name the spot", hOther: "Another period", hNarrow: "Narrow it down",
       maxNow: "Max points", pickEra: "Pick a period", lockEra: "Lock in this period", splitLabel: "Slide to compare",
-      thisPhoto: "This photo", gsiCredit: "Aerial photos: GSI Japan (地理院タイル)",
+      thisPhoto: "This photo", slideEra: "Slide to pick a period", lockShort: "Lock in", gsiCredit: "Aerial photos: GSI Japan (地理院タイル)",
       a0: () => "Spot on — <em>right period.</em>", a1: () => "So close — <em>one period off.</em>", a2: () => "Not bad — <em>two periods off.</em>", aLost: () => "Lost in time — <em>way off.</em>",
       hintsUsed: (n) => n ? "of 5,000 · " + n + " hint" + (n > 1 ? "s" : "") + " used" : "of 5,000 · no hints", openGsi: "Open on the GSI map",
       eraOff: (d) => d + " period" + (d > 1 ? "s" : "") + " off",
@@ -149,7 +149,7 @@
       street: "ストリートビュー（海外）", streetSub: (n) => "海外の街 " + n + " か所を360°で歩く",
       hZoomOut: "引いて見る", hToday: "今と比べる", hName: "地点名", hOther: "別の時代", hNarrow: "選択肢をしぼる",
       maxNow: "最大得点", pickEra: "時代を選ぶ", lockEra: "この時代で決定", splitLabel: "スライドで今と比べる",
-      thisPhoto: "この写真", gsiCredit: "出典：国土地理院（地理院タイル）",
+      thisPhoto: "この写真", slideEra: "スライドで時代を選ぶ", lockShort: "決定", gsiCredit: "出典：国土地理院（地理院タイル）",
       a0: () => "ドンピシャ — <em>大正解！</em>", a1: () => "おしい — <em>1つ隣の時代。</em>", a2: () => "なかなか — <em>2つズレ。</em>", aLost: () => "時の迷子 — <em>大ハズレ。</em>",
       hintsUsed: (n) => n ? "5,000点中 · ヒント " + n + " 個使用" : "5,000点中 · ヒントなし", openGsi: "地理院地図で開く",
       eraOff: (d) => d + "時代ズレ",
@@ -805,6 +805,9 @@
       { k: "hOther", on: h >= 4, dis: !nb },
       { k: "hNarrow", on: h >= 5 }
     ];
+    const ai = eraIndex(r.era);
+    const lo = h >= 5 ? Math.max(0, ai - 2) : 0, hi = h >= 5 ? Math.min(AERIAL.eras.length - 1, ai + 2) : AERIAL.eras.length - 1;
+    if (round.choice && (eraIndex(round.choice) < lo || eraIndex(round.choice) > hi)) round.choice = null;
     const cityLine = h >= 3 ? esc(placeName(r.spot.city)) + " · " + esc(spotName(r.spot)) : esc(placeName(r.spot.city)) + (LANG === "ja" ? " のどこか" : ", somewhere");
     app.innerHTML = '<section class="play aerial"><div class="stage">' +
       '<div class="aer" id="aer"><div class="aer-layers"></div>' +
@@ -826,9 +829,10 @@
         '<div class="hints">' + hintDefs.map((d, i) =>
           '<button class="hint' + (d.on ? " on" : "") + '" data-hint="' + (i + 1) + '"' + (d.on || d.dis || i !== h ? " disabled" : "") + ">" +
             '<span class="mono">' + (i + 1) + "</span>" + esc(t(d.k)) + "</button>").join("") + "</div>" +
-        '<div class="eras" role="radiogroup" aria-label="' + esc(t("pickEra")) + '">' + AERIAL.eras.map((e) =>
-          '<button class="era' + (round.choice === e.id ? " picked" : "") + '" role="radio" aria-checked="' + (round.choice === e.id) + '" data-era="' + e.id + '"' + (h >= 5 && Math.abs(eraIndex(e.id) - eraIndex(r.era)) > 2 ? " disabled" : "") + ">" + esc(LANG === "ja" ? e.ja : e.en) + "</button>").join("") + "</div>" +
-        '<button class="btn btn-primary" id="lock"' + (round.choice ? "" : " disabled") + ">" + (round.choice ? t("lockEra") : t("pickEra")) + "</button>" +
+        '<div class="era-row"><b class="era-label" id="eralabel">' + esc(round.choice ? eraLabel(round.choice) : t("slideEra")) + "</b>" +
+          '<button class="btn btn-primary" id="lock"' + (round.choice ? "" : " disabled") + ">" + t("lockShort") + "</button></div>" +
+        '<div class="era-slider"><input id="erarange" type="range" min="' + lo + '" max="' + hi + '" step="1" value="' + (round.choice ? eraIndex(round.choice) : Math.round((lo + hi) / 2)) + '" aria-label="' + esc(t("pickEra")) + '">' +
+          '<div class="ticks era-ticks" aria-hidden="true">' + AERIAL.eras.map((e, i) => "<span" + (i < lo || i > hi ? ' class="off"' : "") + ">" + esc(e.short) + "</span>").join("") + "</div></div>" +
       "</div>" +
       (h >= 5 ? "" : "") +
       "</div></section>";
@@ -856,11 +860,13 @@
       if (n === 4 && nb) round.compare = nb;
       renderAerial();
     }));
-    app.querySelectorAll("[data-era]").forEach((b) => b.addEventListener("click", () => {
-      round.choice = b.dataset.era;
-      app.querySelectorAll("[data-era]").forEach((x) => { const on = x.dataset.era === round.choice; x.classList.toggle("picked", on); x.setAttribute("aria-checked", on); });
-      const lock = document.getElementById("lock"); lock.disabled = false; lock.textContent = t("lockEra");
-    }));
+    const er = document.getElementById("erarange");
+    const pick = () => {
+      round.choice = AERIAL.eras[Number(er.value)].id;
+      document.getElementById("eralabel").textContent = eraLabel(round.choice);
+      document.getElementById("lock").disabled = false;
+    };
+    er.addEventListener("input", pick); er.addEventListener("change", pick); er.addEventListener("click", pick);
     document.getElementById("lock").addEventListener("click", lockInAerial);
   }
 

@@ -174,7 +174,7 @@ button{font:inherit;color:inherit}
 }
 
 /* Japan aerial rounds */
-.aer{position:absolute;inset:0;bottom:250px;overflow:hidden;background:#0E0C0A;touch-action:none;cursor:grab}
+.aer{position:absolute;inset:0;bottom:200px;overflow:hidden;background:#0E0C0A;touch-action:none;cursor:grab}
 .aer:active{cursor:grabbing}
 .aer-layers,.aer-layer{position:absolute;inset:0}
 .aer-move{position:absolute;inset:0;will-change:transform}
@@ -186,9 +186,16 @@ button{font:inherit;color:inherit}
 .play.aerial .hud{z-index:4}
 .play.aerial .zoompad{top:40%}
 .gsi-credit{position:absolute;left:20px;top:78px;font-size:11px;color:var(--soft);background:rgba(22,19,15,.7);padding:3px 8px;border-radius:6px;text-decoration:none;z-index:3}
-.aer-answer{flex-direction:column;align-items:stretch;gap:12px}
-.hints{display:flex;gap:8px;flex-wrap:wrap}
-.hint{display:inline-flex;gap:6px;align-items:center;border:1px dashed var(--line);background:transparent;color:var(--text);border-radius:999px;padding:8px 12px;font:600 14px var(--sans);cursor:pointer;min-height:40px}
+.aer-answer{flex-direction:column;align-items:stretch;gap:8px;padding:12px 16px}
+.era-row{display:flex;align-items:center;gap:12px}
+.era-label{flex:1 1 auto;font:700 24px var(--sans);color:var(--amber);min-width:0}
+.era-row .btn{flex:0 0 auto;padding:12px 28px;font-size:17px;min-height:44px}
+.era-slider{min-width:0}
+.era-slider input{width:100%;accent-color:var(--amber);height:28px;margin:0}
+.era-ticks span.off{opacity:.25}
+.hints{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.hints::-webkit-scrollbar{display:none}
+.hint{flex:0 0 auto;white-space:nowrap;display:inline-flex;gap:6px;align-items:center;border:1px dashed var(--line);background:transparent;color:var(--text);border-radius:999px;padding:8px 12px;font:600 14px var(--sans);cursor:pointer;min-height:40px}
 .hint .mono{color:var(--amber)}
 .hint:hover:not([disabled]){border-color:var(--amber)}
 .hint[disabled]{opacity:.4;cursor:default}
@@ -206,7 +213,11 @@ button{font:inherit;color:inherit}
 .era-line span.is-answer{background:var(--cyan);color:var(--ground);border-color:var(--cyan)}
 .aer-mini{position:relative;inset:auto;bottom:auto;width:100%;aspect-ratio:4/3;border-radius:12px}
 @media (max-width: 860px){
-  .aer{bottom:calc(318px + env(safe-area-inset-bottom))}
+  .aer{bottom:calc(176px + env(safe-area-inset-bottom))}
+  .era-label{font-size:20px}
+  .answer.aer-answer{flex-wrap:nowrap;gap:8px;padding:12px 14px}
+  .answer.aer-answer .era-row .btn{flex:0 0 auto;width:auto;padding:10px 24px}
+  .era-ticks span:nth-child(even){display:inline}
   .gsi-credit{left:10px;top:122px}
   .play.aerial .zoompad{top:30%}
   .eras{grid-template-columns:repeat(3,minmax(0,1fr))}

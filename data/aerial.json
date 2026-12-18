@@ -1,37 +1,1928 @@
 {
-  "version": 1,
-  "note": "Japan aerial photo spots. Eras are GSI tile layers that fully cover the spot (checked at zoom 16).",
-  "eras": [
-    {"id": "ort_1928", "ext": "png", "from": 1928, "to": 1928, "en": "c. 1928", "ja": "1928年頃", "maxZoom": 18},
-    {"id": "ort_riku10", "ext": "png", "from": 1936, "to": 1942, "en": "c. 1936–42", "ja": "1936〜42年頃", "maxZoom": 18},
-    {"id": "ort_USA10", "ext": "png", "from": 1945, "to": 1950, "en": "1945–50", "ja": "1945〜50年", "maxZoom": 17},
-    {"id": "ort_old10", "ext": "png", "from": 1961, "to": 1969, "en": "1961–69", "ja": "1961〜69年", "maxZoom": 17},
-    {"id": "gazo1", "ext": "jpg", "from": 1974, "to": 1978, "en": "1974–78", "ja": "1974〜78年", "maxZoom": 17},
-    {"id": "gazo2", "ext": "jpg", "from": 1979, "to": 1983, "en": "1979–83", "ja": "1979〜83年", "maxZoom": 17},
-    {"id": "gazo3", "ext": "jpg", "from": 1984, "to": 1986, "en": "1984–86", "ja": "1984〜86年", "maxZoom": 17},
-    {"id": "gazo4", "ext": "jpg", "from": 1987, "to": 1990, "en": "1987–90", "ja": "1987〜90年", "maxZoom": 17},
-    {"id": "seamlessphoto", "ext": "jpg", "from": 2020, "to": 2026, "en": "Today", "ja": "現在", "maxZoom": 18}
-  ],
-  "spots": [
-    {"id":"tokyo-shibuya","city":"Tokyo","ja":"渋谷駅","en":"Shibuya Station","lat":35.6580,"lon":139.7016,"eras":["ort_riku10","ort_USA10","ort_old10","gazo1","gazo2","gazo3","gazo4","seamlessphoto"]},
-    {"id":"tokyo-shinjuku","city":"Tokyo","ja":"新宿駅西口","en":"Shinjuku West Exit","lat":35.6905,"lon":139.6995,"eras":["ort_riku10","ort_USA10","ort_old10","gazo1","gazo2","gazo3","gazo4","seamlessphoto"]},
-    {"id":"tokyo-station","city":"Tokyo","ja":"東京駅","en":"Tokyo Station","lat":35.6812,"lon":139.7671,"eras":["ort_riku10","ort_USA10","ort_old10","gazo1","gazo2","gazo3","gazo4","seamlessphoto"]},
-    {"id":"tokyo-odaiba","city":"Tokyo","ja":"お台場","en":"Odaiba","lat":35.6270,"lon":139.7760,"eras":["ort_riku10","ort_USA10","ort_old10","gazo1","gazo2","gazo3","gazo4","seamlessphoto"]},
-    {"id":"tokyo-tama","city":"Tokyo","ja":"多摩センター","en":"Tama Center","lat":35.6248,"lon":139.4246,"eras":["ort_old10","gazo1","gazo2","gazo3","gazo4","seamlessphoto"]},
-    {"id":"tokyo-ikebukuro","city":"Tokyo","ja":"池袋","en":"Ikebukuro","lat":35.7295,"lon":139.7109,"eras":["ort_riku10","ort_USA10","ort_old10","gazo1","gazo2","gazo3","gazo4","seamlessphoto"]},
-    {"id":"osaka-umeda","city":"Osaka","ja":"梅田","en":"Umeda","lat":34.7025,"lon":135.4959,"eras":["ort_1928","ort_riku10","ort_USA10","ort_old10","gazo1","gazo2","gazo3","seamlessphoto"]},
-    {"id":"osaka-castle","city":"Osaka","ja":"大阪城","en":"Osaka Castle","lat":34.6873,"lon":135.5262,"eras":["ort_1928","ort_riku10","ort_USA10","ort_old10","gazo1","gazo2","gazo3","seamlessphoto"]},
-    {"id":"osaka-senri","city":"Osaka","ja":"千里中央","en":"Senri-Chuo","lat":34.8075,"lon":135.4950,"eras":["ort_USA10","ort_old10","gazo1","gazo2","gazo3","seamlessphoto"]},
-    {"id":"osaka-namba","city":"Osaka","ja":"なんば","en":"Namba","lat":34.6660,"lon":135.5010,"eras":["ort_riku10","ort_USA10","ort_old10","gazo1","gazo2","gazo3","seamlessphoto"]},
-    {"id":"osaka-expo","city":"Osaka","ja":"万博記念公園","en":"Expo '70 Park","lat":34.8090,"lon":135.5320,"eras":["ort_USA10","ort_old10","gazo1","gazo2","gazo3","seamlessphoto"]},
-    {"id":"kagoshima-tenmonkan","city":"Kagoshima","ja":"天文館","en":"Tenmonkan","lat":31.5915,"lon":130.5573,"eras":["ort_old10","gazo1","seamlessphoto"]},
-    {"id":"kagoshima-chuo","city":"Kagoshima","ja":"鹿児島中央駅","en":"Kagoshima-Chuo Station","lat":31.5838,"lon":130.5414,"eras":["ort_old10","gazo1","seamlessphoto"]},
-    {"id":"kagoshima-taniyama","city":"Kagoshima","ja":"谷山","en":"Taniyama","lat":31.5220,"lon":130.5200,"eras":["ort_old10","gazo1","seamlessphoto"]},
-    {"id":"kagoshima-kamoike","city":"Kagoshima","ja":"鴨池","en":"Kamoike","lat":31.5650,"lon":130.5560,"eras":["ort_old10","gazo1","seamlessphoto"]},
-    {"id":"nagoya-station","city":"Nagoya","ja":"名古屋駅","en":"Nagoya Station","lat":35.1709,"lon":136.8815,"eras":["ort_USA10","ort_old10","gazo1","gazo2","gazo4","seamlessphoto"]},
-    {"id":"sapporo-station","city":"Sapporo","ja":"札幌駅","en":"Sapporo Station","lat":43.0686,"lon":141.3508,"eras":["ort_USA10","ort_old10","gazo1","gazo3","seamlessphoto"]},
-    {"id":"fukuoka-tenjin","city":"Fukuoka","ja":"天神","en":"Tenjin","lat":33.5912,"lon":130.3990,"eras":["ort_USA10","ort_old10","gazo1","gazo4","seamlessphoto"]},
-    {"id":"yokohama-mm","city":"Yokohama","ja":"みなとみらい","en":"Minato Mirai","lat":35.4570,"lon":139.6320,"eras":["ort_USA10","ort_old10","gazo1","gazo4","seamlessphoto"]},
-    {"id":"kyoto-station","city":"Kyoto","ja":"京都駅","en":"Kyoto Station","lat":34.9858,"lon":135.7588,"eras":["ort_USA10","ort_old10","gazo1","gazo2","seamlessphoto"]}
-  ]
+ "version": 1,
+ "note": "Japan aerial photo spots. Eras are GSI tile layers that fully cover the spot (checked at zoom 16).",
+ "eras": [
+  {
+   "id": "ort_1928",
+   "ext": "png",
+   "from": 1928,
+   "to": 1928,
+   "en": "c. 1928",
+   "ja": "1928年頃",
+   "maxZoom": 18
+  },
+  {
+   "id": "ort_riku10",
+   "ext": "png",
+   "from": 1936,
+   "to": 1942,
+   "en": "c. 1936–42",
+   "ja": "1936〜42年頃",
+   "maxZoom": 18
+  },
+  {
+   "id": "ort_USA10",
+   "ext": "png",
+   "from": 1945,
+   "to": 1950,
+   "en": "1945–50",
+   "ja": "1945〜50年",
+   "maxZoom": 17
+  },
+  {
+   "id": "ort_old10",
+   "ext": "png",
+   "from": 1961,
+   "to": 1969,
+   "en": "1961–69",
+   "ja": "1961〜69年",
+   "maxZoom": 17
+  },
+  {
+   "id": "gazo1",
+   "ext": "jpg",
+   "from": 1974,
+   "to": 1978,
+   "en": "1974–78",
+   "ja": "1974〜78年",
+   "maxZoom": 17
+  },
+  {
+   "id": "gazo2",
+   "ext": "jpg",
+   "from": 1979,
+   "to": 1983,
+   "en": "1979–83",
+   "ja": "1979〜83年",
+   "maxZoom": 17
+  },
+  {
+   "id": "gazo3",
+   "ext": "jpg",
+   "from": 1984,
+   "to": 1986,
+   "en": "1984–86",
+   "ja": "1984〜86年",
+   "maxZoom": 17
+  },
+  {
+   "id": "gazo4",
+   "ext": "jpg",
+   "from": 1987,
+   "to": 1990,
+   "en": "1987–90",
+   "ja": "1987〜90年",
+   "maxZoom": 17
+  },
+  {
+   "id": "seamlessphoto",
+   "ext": "jpg",
+   "from": 2020,
+   "to": 2026,
+   "en": "Today",
+   "ja": "現在",
+   "maxZoom": 18
+  }
+ ],
+ "spots": [
+  {
+   "id": "tokyo-shibuya",
+   "city": "Tokyo",
+   "ja": "渋谷駅",
+   "en": "Shibuya Station",
+   "lat": 35.658,
+   "lon": 139.7016,
+   "eras": [
+    "ort_riku10",
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "tokyo-shinjuku",
+   "city": "Tokyo",
+   "ja": "新宿駅西口",
+   "en": "Shinjuku West Exit",
+   "lat": 35.6905,
+   "lon": 139.6995,
+   "eras": [
+    "ort_riku10",
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "tokyo-station",
+   "city": "Tokyo",
+   "ja": "東京駅",
+   "en": "Tokyo Station",
+   "lat": 35.6812,
+   "lon": 139.7671,
+   "eras": [
+    "ort_riku10",
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "tokyo-odaiba",
+   "city": "Tokyo",
+   "ja": "お台場",
+   "en": "Odaiba",
+   "lat": 35.627,
+   "lon": 139.776,
+   "eras": [
+    "ort_riku10",
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "tokyo-tama",
+   "city": "Tokyo",
+   "ja": "多摩センター",
+   "en": "Tama Center",
+   "lat": 35.6248,
+   "lon": 139.4246,
+   "eras": [
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "tokyo-ikebukuro",
+   "city": "Tokyo",
+   "ja": "池袋",
+   "en": "Ikebukuro",
+   "lat": 35.7295,
+   "lon": 139.7109,
+   "eras": [
+    "ort_riku10",
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "osaka-umeda",
+   "city": "Osaka",
+   "ja": "梅田",
+   "en": "Umeda",
+   "lat": 34.7025,
+   "lon": 135.4959,
+   "eras": [
+    "ort_1928",
+    "ort_riku10",
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "osaka-castle",
+   "city": "Osaka",
+   "ja": "大阪城",
+   "en": "Osaka Castle",
+   "lat": 34.6873,
+   "lon": 135.5262,
+   "eras": [
+    "ort_1928",
+    "ort_riku10",
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "osaka-senri",
+   "city": "Osaka",
+   "ja": "千里中央",
+   "en": "Senri-Chuo",
+   "lat": 34.8075,
+   "lon": 135.495,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "osaka-namba",
+   "city": "Osaka",
+   "ja": "なんば",
+   "en": "Namba",
+   "lat": 34.666,
+   "lon": 135.501,
+   "eras": [
+    "ort_riku10",
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "osaka-expo",
+   "city": "Osaka",
+   "ja": "万博記念公園",
+   "en": "Expo '70 Park",
+   "lat": 34.809,
+   "lon": 135.532,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "nagoya-station",
+   "city": "Nagoya",
+   "ja": "名古屋駅",
+   "en": "Nagoya Station",
+   "lat": 35.1709,
+   "lon": 136.8815,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "sapporo-station",
+   "city": "Sapporo",
+   "ja": "札幌駅",
+   "en": "Sapporo Station",
+   "lat": 43.0686,
+   "lon": 141.3508,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo3",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "fukuoka-tenjin",
+   "city": "Fukuoka",
+   "ja": "天神",
+   "en": "Tenjin",
+   "lat": 33.5912,
+   "lon": 130.399,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "yokohama-mm",
+   "city": "Yokohama",
+   "ja": "みなとみらい",
+   "en": "Minato Mirai",
+   "lat": 35.457,
+   "lon": 139.632,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "kyoto-station",
+   "city": "Kyoto",
+   "ja": "京都駅",
+   "en": "Kyoto Station",
+   "lat": 34.9858,
+   "lon": 135.7588,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "sapporo-odori",
+   "city": "Sapporo",
+   "ja": "大通公園",
+   "en": "Odori Park",
+   "lat": 43.0605,
+   "lon": 141.35,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo3",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "sapporo-susukino",
+   "city": "Sapporo",
+   "ja": "すすきの",
+   "en": "Susukino",
+   "lat": 43.0556,
+   "lon": 141.353,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo3",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "sapporo-makomanai",
+   "city": "Sapporo",
+   "ja": "真駒内",
+   "en": "Makomanai",
+   "lat": 42.993,
+   "lon": 141.353,
+   "eras": [
+    "ort_old10",
+    "gazo1",
+    "gazo3",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "sapporo-shinsapporo",
+   "city": "Sapporo",
+   "ja": "新札幌",
+   "en": "Shin-Sapporo",
+   "lat": 43.039,
+   "lon": 141.472,
+   "eras": [
+    "ort_old10",
+    "gazo1",
+    "gazo3",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "sendai-station",
+   "city": "Sendai",
+   "ja": "仙台駅",
+   "en": "Sendai Station",
+   "lat": 38.2601,
+   "lon": 140.8822,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo3",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "sendai-jozenji",
+   "city": "Sendai",
+   "ja": "定禅寺通",
+   "en": "Jozenji-dori",
+   "lat": 38.265,
+   "lon": 140.869,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo3",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "sendai-izumichuo",
+   "city": "Sendai",
+   "ja": "泉中央",
+   "en": "Izumi-Chuo",
+   "lat": 38.322,
+   "lon": 140.882,
+   "eras": [
+    "ort_old10",
+    "gazo1",
+    "gazo3",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "saitama-omiya",
+   "city": "Saitama",
+   "ja": "大宮駅",
+   "en": "Omiya Station",
+   "lat": 35.9063,
+   "lon": 139.6239,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "saitama-urawa",
+   "city": "Saitama",
+   "ja": "浦和駅",
+   "en": "Urawa Station",
+   "lat": 35.8587,
+   "lon": 139.657,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "saitama-shintoshin",
+   "city": "Saitama",
+   "ja": "さいたま新都心",
+   "en": "Saitama-Shintoshin",
+   "lat": 35.8935,
+   "lon": 139.6339,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "chiba-station",
+   "city": "Chiba",
+   "ja": "千葉駅",
+   "en": "Chiba Station",
+   "lat": 35.613,
+   "lon": 140.1135,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "chiba-makuhari",
+   "city": "Chiba",
+   "ja": "幕張新都心",
+   "en": "Makuhari",
+   "lat": 35.648,
+   "lon": 140.042,
+   "eras": [
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "chiba-urayasu",
+   "city": "Chiba",
+   "ja": "舞浜",
+   "en": "Maihama",
+   "lat": 35.6329,
+   "lon": 139.8804,
+   "eras": [
+    "ort_riku10",
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "tokyo-shinagawa",
+   "city": "Tokyo",
+   "ja": "品川駅",
+   "en": "Shinagawa Station",
+   "lat": 35.6285,
+   "lon": 139.7387,
+   "eras": [
+    "ort_riku10",
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "tokyo-ueno",
+   "city": "Tokyo",
+   "ja": "上野",
+   "en": "Ueno",
+   "lat": 35.7138,
+   "lon": 139.7773,
+   "eras": [
+    "ort_riku10",
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "tokyo-asakusa",
+   "city": "Tokyo",
+   "ja": "浅草",
+   "en": "Asakusa",
+   "lat": 35.711,
+   "lon": 139.7964,
+   "eras": [
+    "ort_riku10",
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "tokyo-ginza",
+   "city": "Tokyo",
+   "ja": "銀座",
+   "en": "Ginza",
+   "lat": 35.6717,
+   "lon": 139.765,
+   "eras": [
+    "ort_riku10",
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "tokyo-roppongi",
+   "city": "Tokyo",
+   "ja": "六本木",
+   "en": "Roppongi",
+   "lat": 35.6628,
+   "lon": 139.7314,
+   "eras": [
+    "ort_riku10",
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "tokyo-akihabara",
+   "city": "Tokyo",
+   "ja": "秋葉原",
+   "en": "Akihabara",
+   "lat": 35.6984,
+   "lon": 139.7731,
+   "eras": [
+    "ort_riku10",
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "tokyo-harajuku",
+   "city": "Tokyo",
+   "ja": "原宿",
+   "en": "Harajuku",
+   "lat": 35.6702,
+   "lon": 139.7027,
+   "eras": [
+    "ort_riku10",
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "tokyo-skytree",
+   "city": "Tokyo",
+   "ja": "押上",
+   "en": "Oshiage",
+   "lat": 35.7101,
+   "lon": 139.8107,
+   "eras": [
+    "ort_riku10",
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "tokyo-toyosu",
+   "city": "Tokyo",
+   "ja": "豊洲",
+   "en": "Toyosu",
+   "lat": 35.655,
+   "lon": 139.796,
+   "eras": [
+    "ort_riku10",
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "tokyo-kichijoji",
+   "city": "Tokyo",
+   "ja": "吉祥寺",
+   "en": "Kichijoji",
+   "lat": 35.7031,
+   "lon": 139.5797,
+   "eras": [
+    "ort_riku10",
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "tokyo-tachikawa",
+   "city": "Tokyo",
+   "ja": "立川",
+   "en": "Tachikawa",
+   "lat": 35.698,
+   "lon": 139.414,
+   "eras": [
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "tokyo-hachioji",
+   "city": "Tokyo",
+   "ja": "八王子",
+   "en": "Hachioji",
+   "lat": 35.6558,
+   "lon": 139.3389,
+   "eras": [
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "tokyo-kasai",
+   "city": "Tokyo",
+   "ja": "葛西臨海公園",
+   "en": "Kasai Rinkai Park",
+   "lat": 35.642,
+   "lon": 139.861,
+   "eras": [
+    "ort_riku10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "tokyo-haneda",
+   "city": "Tokyo",
+   "ja": "羽田空港",
+   "en": "Haneda Airport",
+   "lat": 35.5494,
+   "lon": 139.7798,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "tokyo-jingu",
+   "city": "Tokyo",
+   "ja": "神宮外苑",
+   "en": "Meiji Jingu Gaien",
+   "lat": 35.678,
+   "lon": 139.718,
+   "eras": [
+    "ort_riku10",
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "tokyo-tsukishima",
+   "city": "Tokyo",
+   "ja": "月島",
+   "en": "Tsukishima",
+   "lat": 35.663,
+   "lon": 139.783,
+   "eras": [
+    "ort_riku10",
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "tokyo-oimachi",
+   "city": "Tokyo",
+   "ja": "大井町",
+   "en": "Oimachi",
+   "lat": 35.607,
+   "lon": 139.734,
+   "eras": [
+    "ort_riku10",
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "tokyo-kitasenju",
+   "city": "Tokyo",
+   "ja": "北千住",
+   "en": "Kita-Senju",
+   "lat": 35.7495,
+   "lon": 139.8049,
+   "eras": [
+    "ort_riku10",
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "tokyo-takashimadaira",
+   "city": "Tokyo",
+   "ja": "高島平",
+   "en": "Takashimadaira",
+   "lat": 35.788,
+   "lon": 139.661,
+   "eras": [
+    "ort_riku10",
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "kawasaki-station",
+   "city": "Kawasaki",
+   "ja": "川崎駅",
+   "en": "Kawasaki Station",
+   "lat": 35.531,
+   "lon": 139.697,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "kawasaki-musashikosugi",
+   "city": "Kawasaki",
+   "ja": "武蔵小杉",
+   "en": "Musashi-Kosugi",
+   "lat": 35.5767,
+   "lon": 139.6596,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "yokohama-station",
+   "city": "Yokohama",
+   "ja": "横浜駅",
+   "en": "Yokohama Station",
+   "lat": 35.4658,
+   "lon": 139.6223,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "yokohama-kannai",
+   "city": "Yokohama",
+   "ja": "関内",
+   "en": "Kannai",
+   "lat": 35.4437,
+   "lon": 139.6372,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "yokohama-chinatown",
+   "city": "Yokohama",
+   "ja": "中華街",
+   "en": "Chinatown",
+   "lat": 35.4428,
+   "lon": 139.646,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "yokohama-shinyokohama",
+   "city": "Yokohama",
+   "ja": "新横浜",
+   "en": "Shin-Yokohama",
+   "lat": 35.507,
+   "lon": 139.617,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "yokohama-kohoku",
+   "city": "Yokohama",
+   "ja": "港北ニュータウン",
+   "en": "Kohoku New Town",
+   "lat": 35.545,
+   "lon": 139.576,
+   "eras": [
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "sagamihara-hashimoto",
+   "city": "Sagamihara",
+   "ja": "橋本",
+   "en": "Hashimoto",
+   "lat": 35.595,
+   "lon": 139.345,
+   "eras": [
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "niigata-station",
+   "city": "Niigata",
+   "ja": "新潟駅",
+   "en": "Niigata Station",
+   "lat": 37.912,
+   "lon": 139.061,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "niigata-bandai",
+   "city": "Niigata",
+   "ja": "万代",
+   "en": "Bandai",
+   "lat": 37.921,
+   "lon": 139.057,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "shizuoka-station",
+   "city": "Shizuoka",
+   "ja": "静岡駅",
+   "en": "Shizuoka Station",
+   "lat": 34.9719,
+   "lon": 138.389,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "hamamatsu-station",
+   "city": "Hamamatsu",
+   "ja": "浜松駅",
+   "en": "Hamamatsu Station",
+   "lat": 34.7036,
+   "lon": 137.735,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "nagoya-sakae",
+   "city": "Nagoya",
+   "ja": "栄",
+   "en": "Sakae",
+   "lat": 35.17,
+   "lon": 136.908,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "nagoya-castle",
+   "city": "Nagoya",
+   "ja": "名古屋城",
+   "en": "Nagoya Castle",
+   "lat": 35.1856,
+   "lon": 136.899,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "nagoya-port",
+   "city": "Nagoya",
+   "ja": "名古屋港",
+   "en": "Port of Nagoya",
+   "lat": 35.089,
+   "lon": 136.881,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "nagoya-osu",
+   "city": "Nagoya",
+   "ja": "大須",
+   "en": "Osu",
+   "lat": 35.159,
+   "lon": 136.903,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "nagoya-kanayama",
+   "city": "Nagoya",
+   "ja": "金山",
+   "en": "Kanayama",
+   "lat": 35.143,
+   "lon": 136.901,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "nagoya-fujigaoka",
+   "city": "Nagoya",
+   "ja": "藤が丘",
+   "en": "Fujigaoka",
+   "lat": 35.182,
+   "lon": 137.021,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "kyoto-kawaramachi",
+   "city": "Kyoto",
+   "ja": "河原町",
+   "en": "Kawaramachi",
+   "lat": 35.0037,
+   "lon": 135.769,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "kyoto-gosho",
+   "city": "Kyoto",
+   "ja": "京都御所",
+   "en": "Kyoto Imperial Palace",
+   "lat": 35.0254,
+   "lon": 135.7621,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "kyoto-fushimi",
+   "city": "Kyoto",
+   "ja": "伏見稲荷",
+   "en": "Fushimi Inari",
+   "lat": 34.9671,
+   "lon": 135.7727,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "kyoto-arashiyama",
+   "city": "Kyoto",
+   "ja": "嵐山",
+   "en": "Arashiyama",
+   "lat": 35.0094,
+   "lon": 135.6668,
+   "eras": [
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "kyoto-nijo",
+   "city": "Kyoto",
+   "ja": "二条城",
+   "en": "Nijo Castle",
+   "lat": 35.0142,
+   "lon": 135.748,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "osaka-tennoji",
+   "city": "Osaka",
+   "ja": "天王寺",
+   "en": "Tennoji",
+   "lat": 34.6466,
+   "lon": 135.5133,
+   "eras": [
+    "ort_1928",
+    "ort_riku10",
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "osaka-shinsekai",
+   "city": "Osaka",
+   "ja": "新世界",
+   "en": "Shinsekai",
+   "lat": 34.6525,
+   "lon": 135.5063,
+   "eras": [
+    "ort_1928",
+    "ort_riku10",
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "osaka-nakanoshima",
+   "city": "Osaka",
+   "ja": "中之島",
+   "en": "Nakanoshima",
+   "lat": 34.693,
+   "lon": 135.495,
+   "eras": [
+    "ort_1928",
+    "ort_riku10",
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "osaka-kyobashi",
+   "city": "Osaka",
+   "ja": "京橋",
+   "en": "Kyobashi",
+   "lat": 34.6965,
+   "lon": 135.534,
+   "eras": [
+    "ort_1928",
+    "ort_riku10",
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "osaka-bentencho",
+   "city": "Osaka",
+   "ja": "弁天町",
+   "en": "Bentencho",
+   "lat": 34.669,
+   "lon": 135.461,
+   "eras": [
+    "ort_1928",
+    "ort_riku10",
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "osaka-usj",
+   "city": "Osaka",
+   "ja": "ユニバーサルシティ",
+   "en": "Universal City",
+   "lat": 34.6656,
+   "lon": 135.4323,
+   "eras": [
+    "ort_1928",
+    "ort_riku10",
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "osaka-sakishima",
+   "city": "Osaka",
+   "ja": "咲洲",
+   "en": "Sakishima",
+   "lat": 34.638,
+   "lon": 135.415,
+   "eras": [
+    "ort_1928",
+    "ort_riku10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "osaka-shinosaka",
+   "city": "Osaka",
+   "ja": "新大阪",
+   "en": "Shin-Osaka",
+   "lat": 34.7334,
+   "lon": 135.5002,
+   "eras": [
+    "ort_1928",
+    "ort_riku10",
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "osaka-tsuruhashi",
+   "city": "Osaka",
+   "ja": "鶴橋",
+   "en": "Tsuruhashi",
+   "lat": 34.665,
+   "lon": 135.531,
+   "eras": [
+    "ort_1928",
+    "ort_riku10",
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "sakai-mozu",
+   "city": "Sakai",
+   "ja": "大仙古墳",
+   "en": "Daisen Kofun",
+   "lat": 34.564,
+   "lon": 135.487,
+   "eras": [
+    "ort_1928",
+    "ort_riku10",
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "sakai-station",
+   "city": "Sakai",
+   "ja": "堺東",
+   "en": "Sakaihigashi",
+   "lat": 34.574,
+   "lon": 135.483,
+   "eras": [
+    "ort_1928",
+    "ort_riku10",
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "sakai-senboku",
+   "city": "Sakai",
+   "ja": "泉北ニュータウン",
+   "en": "Senboku New Town",
+   "lat": 34.504,
+   "lon": 135.503,
+   "eras": [
+    "ort_riku10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "kobe-sannomiya",
+   "city": "Kobe",
+   "ja": "三宮",
+   "en": "Sannomiya",
+   "lat": 34.695,
+   "lon": 135.196,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "kobe-harborland",
+   "city": "Kobe",
+   "ja": "ハーバーランド",
+   "en": "Harborland",
+   "lat": 34.679,
+   "lon": 135.183,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "kobe-portisland",
+   "city": "Kobe",
+   "ja": "ポートアイランド",
+   "en": "Port Island",
+   "lat": 34.665,
+   "lon": 135.212,
+   "eras": [
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "kobe-motomachi",
+   "city": "Kobe",
+   "ja": "元町",
+   "en": "Motomachi",
+   "lat": 34.689,
+   "lon": 135.188,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "kobe-suma",
+   "city": "Kobe",
+   "ja": "須磨",
+   "en": "Suma",
+   "lat": 34.643,
+   "lon": 135.115,
+   "eras": [
+    "ort_old10",
+    "gazo2",
+    "gazo3",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "okayama-station",
+   "city": "Okayama",
+   "ja": "岡山駅",
+   "en": "Okayama Station",
+   "lat": 34.666,
+   "lon": 133.918,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "okayama-korakuen",
+   "city": "Okayama",
+   "ja": "後楽園",
+   "en": "Korakuen",
+   "lat": 34.668,
+   "lon": 133.935,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "hiroshima-peace",
+   "city": "Hiroshima",
+   "ja": "平和記念公園",
+   "en": "Peace Memorial Park",
+   "lat": 34.393,
+   "lon": 132.453,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "hiroshima-station",
+   "city": "Hiroshima",
+   "ja": "広島駅",
+   "en": "Hiroshima Station",
+   "lat": 34.3975,
+   "lon": 132.4753,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "hiroshima-hondori",
+   "city": "Hiroshima",
+   "ja": "本通",
+   "en": "Hondori",
+   "lat": 34.3935,
+   "lon": 132.458,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "hiroshima-ujina",
+   "city": "Hiroshima",
+   "ja": "宇品",
+   "en": "Ujina",
+   "lat": 34.362,
+   "lon": 132.472,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "kitakyushu-yahata",
+   "city": "Kitakyushu",
+   "ja": "八幡",
+   "en": "Yahata",
+   "lat": 33.867,
+   "lon": 130.798,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "fukuoka-hakata",
+   "city": "Fukuoka",
+   "ja": "博多駅",
+   "en": "Hakata Station",
+   "lat": 33.5897,
+   "lon": 130.4207,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "fukuoka-nakasu",
+   "city": "Fukuoka",
+   "ja": "中洲",
+   "en": "Nakasu",
+   "lat": 33.594,
+   "lon": 130.405,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "fukuoka-ohori",
+   "city": "Fukuoka",
+   "ja": "大濠公園",
+   "en": "Ohori Park",
+   "lat": 33.586,
+   "lon": 130.377,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "fukuoka-airport",
+   "city": "Fukuoka",
+   "ja": "福岡空港",
+   "en": "Fukuoka Airport",
+   "lat": 33.5859,
+   "lon": 130.451,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "kumamoto-castle",
+   "city": "Kumamoto",
+   "ja": "熊本城",
+   "en": "Kumamoto Castle",
+   "lat": 32.8061,
+   "lon": 130.7059,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "kumamoto-station",
+   "city": "Kumamoto",
+   "ja": "熊本駅",
+   "en": "Kumamoto Station",
+   "lat": 32.79,
+   "lon": 130.689,
+   "eras": [
+    "ort_USA10",
+    "ort_old10",
+    "gazo1",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "nara-park",
+   "city": "Nara",
+   "ja": "奈良公園",
+   "en": "Nara Park",
+   "lat": 34.685,
+   "lon": 135.843,
+   "eras": [
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "himeji-castle",
+   "city": "Himeji",
+   "ja": "姫路城",
+   "en": "Himeji Castle",
+   "lat": 34.8394,
+   "lon": 134.6939,
+   "eras": [
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "takamatsu-port",
+   "city": "Takamatsu",
+   "ja": "高松港",
+   "en": "Takamatsu Port",
+   "lat": 34.351,
+   "lon": 134.047,
+   "eras": [
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "maebashi-station",
+   "city": "Maebashi",
+   "ja": "前橋駅",
+   "en": "Maebashi Station",
+   "lat": 36.384,
+   "lon": 139.073,
+   "eras": [
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "mito-station",
+   "city": "Mito",
+   "ja": "水戸駅",
+   "en": "Mito Station",
+   "lat": 36.37,
+   "lon": 140.476,
+   "eras": [
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "tsukuba-center",
+   "city": "Tsukuba",
+   "ja": "つくばセンター",
+   "en": "Tsukuba Center",
+   "lat": 36.083,
+   "lon": 140.111,
+   "eras": [
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "narita-airport",
+   "city": "Narita",
+   "ja": "成田空港",
+   "en": "Narita Airport",
+   "lat": 35.772,
+   "lon": 140.3929,
+   "eras": [
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "gifu-station",
+   "city": "Gifu",
+   "ja": "岐阜駅",
+   "en": "Gifu Station",
+   "lat": 35.409,
+   "lon": 136.756,
+   "eras": [
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "toyota-station",
+   "city": "Toyota",
+   "ja": "豊田市",
+   "en": "Toyota City",
+   "lat": 35.083,
+   "lon": 137.156,
+   "eras": [
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "tsu-station",
+   "city": "Tsu",
+   "ja": "津駅",
+   "en": "Tsu Station",
+   "lat": 34.734,
+   "lon": 136.511,
+   "eras": [
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "wakayama-castle",
+   "city": "Wakayama",
+   "ja": "和歌山城",
+   "en": "Wakayama Castle",
+   "lat": 34.227,
+   "lon": 135.171,
+   "eras": [
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "gazo3",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "saga-station",
+   "city": "Saga",
+   "ja": "佐賀駅",
+   "en": "Saga Station",
+   "lat": 33.264,
+   "lon": 130.297,
+   "eras": [
+    "ort_old10",
+    "gazo1",
+    "gazo4",
+    "seamlessphoto"
+   ]
+  },
+  {
+   "id": "otsu-station",
+   "city": "Otsu",
+   "ja": "大津",
+   "en": "Otsu",
+   "lat": 35.004,
+   "lon": 135.866,
+   "eras": [
+    "ort_old10",
+    "gazo1",
+    "gazo2",
+    "seamlessphoto"
+   ]
+  }
+ ]
 }

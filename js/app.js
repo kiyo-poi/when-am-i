@@ -31,7 +31,7 @@
   // Pick rounds from different decades first, so a game is not all recent photos.
   function pickSpread(list, n, rand) {
     const byDecade = {};
-    list.forEach((r) => { const d = Math.floor(r.year / 10) * 10; (byDecade[d] = byDecade[d] || []).push(r); });
+    list.forEach((r) => { const d = r.kind === "pano" ? r.year : Math.floor(r.year / 10) * 10; (byDecade[d] = byDecade[d] || []).push(r); });
     const decades = pick(Object.keys(byDecade), Object.keys(byDecade).length, rand);
     const buckets = decades.map((d) => pick(byDecade[d], byDecade[d].length, rand));
     const out = [];
@@ -44,7 +44,8 @@
   }
 
   // Score: exact = 5000, within 2 years >= 4500, 25+ years = 0.
-  function scoreFor(diff, wentInside) {
+  function scoreFor(diff, wentInside, pano) {
+    if (pano) return Math.round(5000 * Math.pow(Math.max(0, 1 - diff / 7), 1.5));
     let s;
     if (diff <= 2) s = 5000 - 250 * diff;
     else if (diff >= 25) s = 0;
@@ -65,11 +66,12 @@
   const TXT = {
     en: {
       tagline: "A time-travel guessing game", wake: "You wake up. You know where. But not when.",
-      lead: "Walk the streets, step inside buildings, collect clues — then guess the year. The closer you get, the more you score.",
-      archive: (n) => n + " places in the archive · photos from open archives, credited after each round",
+      lead: "Walk real streets in 360°, read the signs, the cars and the shops — then guess the year. The closer you get, the more you score.",
+      archive: (n) => n + " places · street imagery from Mapillary, old photos from open archives",
       chooseMode: "Choose a mode", daily: "Daily Jump", free: "Free Play", expert: "Expert: Recent Streets", expertShort: "Expert",
-      dailySub: (n) => n + " rounds, same for everyone, once a day", playedToday: (p) => "Played today: " + p + " pts. Back tomorrow.",
-      freeSub: (n) => n + " random places, any era", soon: "Coming soon", expertSub: "2013 onward. Spot the tiny changes in signs and cars",
+      dailySub: (n) => n + " streets, same for everyone, once a day", playedToday: (p) => "Played today: " + p + " pts. Back tomorrow.",
+      freeSub: (n) => n + " random streets, walk around in 360°",
+      old: "Old Photos", oldShort: "Old Photos", oldSub: (n) => n + " archive photos from 1900 onward", soon: "Coming soon", expertSub: "2013 onward. Spot the tiny changes in signs and cars",
       bestRuns: "Your best runs", noRuns: "No runs yet. Take your first jump.",
       landing: (pl) => "Landing in " + pl + "…", fromSky: (pl) => "Seen from the sky: " + pl,
       altInside: (l) => "Inside: " + (l || "a building"), altStreet: (pl) => "Street view in " + pl,
@@ -103,11 +105,12 @@
     },
     ja: {
       tagline: "タイムスリップ年代当てゲーム", wake: "目が覚めた。場所はわかる。でも、いつなのかがわからない。",
-      lead: "街を歩き、建物に入り、手がかりを集めて、今が何年かを当てよう。近いほど高得点。",
-      archive: (n) => "収録 " + n + " か所 · 写真はオープンな写真アーカイブから（出典は各ラウンド後に表示）",
+      lead: "本物の街を360°で歩き回り、看板・車・お店から、今が何年かを当てよう。近いほど高得点。",
+      archive: (n) => "収録 " + n + " か所 · 街の画像はMapillary、昔の写真はオープンな写真アーカイブから",
       chooseMode: "モードを選ぶ", daily: "今日のジャンプ", free: "フリープレイ", expert: "上級：最近の街角", expertShort: "上級",
-      dailySub: (n) => "全員共通の " + n + " 問・1日1回", playedToday: (p) => "今日のスコア：" + p + " 点。また明日。",
-      freeSub: (n) => "ランダムな " + n + " か所・年代は問わない", soon: "準備中", expertSub: "2013年以降。看板や車の小さな違いを見抜け",
+      dailySub: (n) => "全員共通の " + n + " か所・1日1回", playedToday: (p) => "今日のスコア：" + p + " 点。また明日。",
+      freeSub: (n) => "ランダムな " + n + " か所を360°で歩く",
+      old: "昔の写真", oldShort: "昔の写真", oldSub: (n) => "1900年以降のアーカイブ写真で " + n + " 問", soon: "準備中", expertSub: "2013年以降。看板や車の小さな違いを見抜け",
       bestRuns: "自己ベスト", noRuns: "まだ記録はありません。最初のジャンプへ。",
       landing: (pl) => pl + " に着地中…", fromSky: (pl) => "上空から見た " + pl,
       altInside: (l) => "建物の中：" + (l || "建物"), altStreet: (pl) => pl + " の街並み",
@@ -162,7 +165,8 @@
     clock: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2A93B" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
   };
   const flap = (year, cls) => '<div class="flap ' + (cls || "") + '" aria-label="' + year + '">' + String(year).split("").map((d) => "<span>" + d + "</span>").join("") + "</div>";
-  const ticks = () => '<div class="ticks" aria-hidden="true">' + [1900, 1920, 1940, 1960, 1980, 2000, 2020].map((t) => "<span>" + t + "</span>").join("") + "</div>";
+  const yearRange = (r) => (r && r.kind === "pano") ? [CFG.panoMinYear, CFG.maxYear] : [CFG.minYear, CFG.maxYear];
+  const ticks = (r) => '<div class="ticks" aria-hidden="true">' + ((r && r.kind === "pano") ? [2010, 2014, 2018, 2022, 2026] : [1900, 1920, 1940, 1960, 1980, 2000, 2020]).map((t) => "<span>" + t + "</span>").join("") + "</div>";
 
   // ---------- state ----------
   let ROUNDS = [];
@@ -177,7 +181,7 @@
     stopTimer();
     const daily = store.get("daily", null);
     const playedToday = daily && daily.date === todayKey();
-    const expertCount = ROUNDS.filter((r) => r.year >= 2013).length;
+    const oldCount = ROUNDS.filter((r) => r.kind !== "pano").length;
     const best = store.get("best", []);
     app.innerHTML =
       '<section class="title"><button class="lang-btn" id="lang">' + t("langBtn") + "</button>" +
@@ -196,8 +200,8 @@
             (playedToday ? t("playedToday", fmt(daily.total)) : t("dailySub", CFG.roundsPerGame)) +
           '</span></div>' + icon.arrow(90) + "</button>" +
           '<button class="mode" data-mode="free"><div><strong>' + t("free") + "</strong><span>" + t("freeSub", CFG.roundsPerGame) + "</span></div></button>" +
-          '<button class="mode" data-mode="expert"' + (expertCount < 1 ? " disabled" : "") + '><div>' + "<strong>" + t("expert") + "</strong>" + '<span>' +
-            (expertCount < 1 ? t("soon") : t("expertSub")) + "</span></div></button>" +
+          '<button class="mode" data-mode="old"' + (oldCount < 1 ? " disabled" : "") + '><div>' + "<strong>" + t("old") + "</strong>" + '<span>' +
+            (oldCount < 1 ? t("soon") : t("oldSub", CFG.roundsPerGame)) + "</span></div></button>" +
           '<div class="board"><div class="board-row" style="font-size:14px;color:var(--muted)">' + "<span>" + t("bestRuns") + "</span>" + '</div>' +
             (best.length ? best.slice(0, 3).map((b, i) => '<div class="board-row"><span><span class="mono" style="color:var(--amber);margin-right:12px">0' + (i + 1) + "</span>" + esc(b.modeKey ? t(b.modeKey) : b.mode) + " · " + esc(b.date) + '</span><span class="mono">' + fmt(b.total) + "</span></div>").join("")
               : '<div style="color:var(--muted);font-size:15px">' + t("noRuns") + '</div>') +
@@ -213,7 +217,9 @@
     let pool = ROUNDS;
     let rand = Math.random;
     if (mode === "daily") rand = seededRandom("daily:" + todayKey());
-    if (mode === "expert") pool = ROUNDS.filter((r) => r.year >= 2013);
+    const panos = ROUNDS.filter((r) => r.kind === "pano");
+    if (mode === "old") pool = ROUNDS.filter((r) => r.kind !== "pano");
+    else if (panos.length >= CFG.roundsPerGame) pool = panos;
     const n = Math.min(CFG.roundsPerGame, pool.length);
     game = { mode: mode, rounds: pickSpread(pool, n, rand), index: 0, results: [] };
     startRound();
@@ -224,7 +230,7 @@
     const byId = {}; (r.nodes || []).forEach((nd) => { byId[nd.id] = nd; });
     round = {
       data: r, byId: byId, at: r.start || r.nodes[0].id, start: r.start || r.nodes[0].id, pano: r.kind === "pano", viewer: null, last: null,
-      walked: 0, inside: null, wentInside: false, found: {}, guess: Math.min(CFG.maxYear, new Date().getFullYear()),
+      walked: 0, inside: null, wentInside: false, found: {}, guess: Math.min(yearRange(r)[1], new Date().getFullYear()),
       timeLeft: CFG.roundSeconds, locked: false, toast: "", zoom: { z: 0, x: 0, y: 0 }, turn: ""
     };
     if (r.sky && r.sky.img && !reduceMotion()) {
@@ -344,7 +350,7 @@
     stage +=
       '<div class="answer">' + flap(round.guess) +
         '<div class="slider"><label for="year">' + t("slide") + '</label>' +
-          '<input id="year" type="range" min="' + CFG.minYear + '" max="' + CFG.maxYear + '" step="1" value="' + round.guess + '">' + ticks() + "</div>" +
+          '<input id="year" type="range" min="' + yearRange(r)[0] + '" max="' + yearRange(r)[1] + '" step="1" value="' + round.guess + '">' + ticks(r) + "</div>" +
         '<button class="btn btn-primary" ' + 'id="lock">' + t("lock") + "<" + '/button>' +
       "</div>";
 
@@ -522,10 +528,10 @@
       "</div>" +
       '<span class="chip draghint">' + t("panoHint") + "</span>" +
       '<div class="toast" id="panotoast" role="status" hidden></div>' +
-      '<span class="mly-credit">' + t("mlyCredit") + "</span>" +
+      '<a class="mly-credit" href="https://www.mapillary.com" target="_blank" rel="noopener">' + t("mlyCredit") + "</a>" +
       '<div class="answer">' + flap(round.guess) +
         '<div class="slider"><label for="year">' + t("slide") + "</label>" +
-          '<input id="year" type="range" min="' + CFG.minYear + '" max="' + CFG.maxYear + '" step="1" value="' + round.guess + '">' + ticks() + "</div>" +
+          '<input id="year" type="range" min="' + yearRange(r)[0] + '" max="' + yearRange(r)[1] + '" step="1" value="' + round.guess + '">' + ticks(r) + "</div>" +
         '<button class="btn btn-primary" id="lock">' + t("lock") + "</button>" +
       "</div></div></section>";
     const slider = document.getElementById("year");
@@ -557,7 +563,6 @@
         if (round.walked + step > CFG.walkBudgetMeters) { panoToast(t("noWalk")); viewer.moveTo(round.last.id).catch(() => {}); return; }
         round.walked += step; round.last = { id: img.id, ll: here }; panoStats();
       });
-      viewer.on("dataloading", () => {});
       setTimeout(() => { if (round === thisRound && !round.last) { const w = document.querySelector(".mly-wait"); if (w) w.textContent = t("panoFail"); } }, 15000);
     }).catch(() => { const w = document.querySelector(".mly-wait"); if (w) w.textContent = t("panoFail"); });
   }
@@ -568,7 +573,7 @@
     if (round.viewer) { try { round.viewer.remove(); } catch (e) { /* already gone */ } round.viewer = null; }
     const r = round.data;
     const diff = Math.abs(round.guess - r.year);
-    const score = scoreFor(diff, round.wentInside);
+    const score = scoreFor(diff, round.wentInside, r.kind === "pano");
     const foundTitles = [];
     (r.interiors || []).forEach((it) => (it.clues || []).forEach((c, i) => { if (round.found[it.id + ":" + i]) foundTitles.push(c.title); }));
     game.results.push({ place: r.place, year: r.year, guess: round.guess, diff: diff, score: score, inside: round.wentInside, found: foundTitles });
@@ -580,8 +585,9 @@
     const r = round.data;
     const res = game.results[game.results.length - 1];
     const total = game.results.reduce((a, b) => a + b.score, 0);
-    const span = CFG.maxYear - CFG.minYear;
-    const pos = (y) => ((y - CFG.minYear) / span * 100).toFixed(2) + "%";
+    const yr = yearRange(r);
+    const span = yr[1] - yr[0];
+    const pos = (y) => ((Math.min(yr[1], Math.max(yr[0], y)) - yr[0]) / span * 100).toFixed(2) + "%";
     const lo = Math.min(res.guess, r.year), hi = Math.max(res.guess, r.year);
     const missed = (r.giveaways || []).filter((g) => res.found.indexOf(g) === -1);
     const last = game.index >= game.rounds.length - 1;
@@ -624,7 +630,7 @@
   function renderSummary() {
     const total = game.results.reduce((a, b) => a + b.score, 0);
     const max = game.results.length * 5000;
-    const modeKey = { daily: "daily", free: "free", expert: "expertShort" }[game.mode];
+    const modeKey = { daily: "daily", free: "free", old: "oldShort", expert: "expertShort" }[game.mode];
     const label = t(modeKey);
     const date = todayKey();
     if (game.mode === "daily") store.set("daily", { date: date, total: total });

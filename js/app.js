@@ -557,7 +557,8 @@
         if (round.walked + step > CFG.walkBudgetMeters) { panoToast(t("noWalk")); viewer.moveTo(round.last.id).catch(() => {}); return; }
         round.walked += step; round.last = { id: img.id, ll: here }; panoStats();
       });
-      viewer.moveTo(String(r.start)).catch(() => { const w = document.querySelector(".mly-wait"); if (w) w.textContent = t("panoFail"); });
+      viewer.on("dataloading", () => {});
+      setTimeout(() => { if (round === thisRound && !round.last) { const w = document.querySelector(".mly-wait"); if (w) w.textContent = t("panoFail"); } }, 15000);
     }).catch(() => { const w = document.querySelector(".mly-wait"); if (w) w.textContent = t("panoFail"); });
   }
 

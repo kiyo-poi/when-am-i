@@ -95,7 +95,11 @@
       scored: (a, b) => "You scored <em>" + a + "</em> of " + b + ".", share: "Share result", home: "Back to title",
       copied: "Copied to clipboard.", exact: "exact", off: (d) => d + "y off",
       servicing: "The time machine is being serviced. Please come back soon.", langBtn: "日本語",
-      dragHint: "Drag to look around · scroll or pinch to zoom"
+      dragHint: "Drag to look around · scroll or pinch to zoom",
+      panoHint: "Drag to look around · tap the arrows on the road to walk",
+      tooFar: "That's as far as you can roam from where you landed.", noWalk: "You've used up your walk for this round.",
+      panoLoading: "Loading the street…", panoFail: "This street could not be loaded. Lock in a guess to move on.",
+      mlyCredit: "Street imagery © Mapillary contributors, CC BY-SA", openMly: "Open this spot on Mapillary"
     },
     ja: {
       tagline: "タイムスリップ年代当てゲーム", wake: "目が覚めた。場所はわかる。でも、いつなのかがわからない。",
@@ -129,7 +133,11 @@
       scored: (a, b) => b + " 点中 <em>" + a + "</em> 点！", share: "結果をシェア", home: "タイトルに戻る",
       copied: "クリップボードにコピーしました。", exact: "ピッタリ", off: (d) => d + "年ズレ",
       servicing: "タイムマシンは整備中です。少し時間をおいてまた来てください。", langBtn: "English",
-      dragHint: "ドラッグで見回す · ホイールやピンチで拡大"
+      dragHint: "ドラッグで見回す · ホイールやピンチで拡大",
+      panoHint: "ドラッグで見回す · 道路の矢印をタップして歩く",
+      tooFar: "着地点からはこれ以上離れられません。", noWalk: "このラウンドで歩ける距離を使い切りました。",
+      panoLoading: "街を読み込み中…", panoFail: "この通りを読み込めませんでした。年を決めて次へ進んでください。",
+      mlyCredit: "街の画像 © Mapillary contributors, CC BY-SA", openMly: "この地点をMapillaryで開く"
     }
   };
   const PLACE_JA = { "Amsterdam": "アムステルダム", "Auckland": "オークランド", "Berlin": "ベルリン", "Buenos Aires": "ブエノスアイレス", "Copenhagen": "コペンハーゲン", "Dresden": "ドレスデン", "Dublin": "ダブリン", "Edinburgh": "エディンバラ", "Helsinki": "ヘルシンキ", "London": "ロンドン", "Melbourne": "メルボルン", "Montevideo": "モンテビデオ", "New York": "ニューヨーク", "Oslo": "オスロ", "Paris": "パリ", "Rotterdam": "ロッテルダム", "San Francisco": "サンフランシスコ", "Seoul": "ソウル", "Sydney": "シドニー", "Taipei": "台北", "The Hague": "ハーグ", "Tokyo": "東京", "Zurich": "チューリッヒ", "Stockholm": "ストックホルム", "Warsaw": "ワルシャワ" };
@@ -213,9 +221,9 @@
 
   function startRound() {
     const r = game.rounds[game.index];
-    const byId = {}; r.nodes.forEach((nd) => { byId[nd.id] = nd; });
+    const byId = {}; (r.nodes || []).forEach((nd) => { byId[nd.id] = nd; });
     round = {
-      data: r, byId: byId, at: r.start || r.nodes[0].id, start: r.start || r.nodes[0].id,
+      data: r, byId: byId, at: r.start || r.nodes[0].id, start: r.start || r.nodes[0].id, pano: r.kind === "pano", viewer: null, last: null,
       walked: 0, inside: null, wentInside: false, found: {}, guess: Math.min(CFG.maxYear, new Date().getFullYear()),
       timeLeft: CFG.roundSeconds, locked: false, toast: "", zoom: { z: 0, x: 0, y: 0 }, turn: ""
     };
@@ -268,6 +276,7 @@
   }
 
   function renderPlay() {
+    if (round.pano) return renderPano();
     const r = round.data;
     const totalSoFar = game.results.reduce((a, b) => a + b.score, 0);
     const left = Math.max(0, CFG.walkBudgetMeters - round.walked);
@@ -469,9 +478,93 @@
     else if (e.key === "0") { const b = app.querySelector('[data-zoom="0"]'); if (b) b.click(); }
   });
 
+  // ---------- 360° street rounds (Mapillary) ----------
+  let mlyLoading = null;
+  function loadMapillary() {
+    if (window.mapillary) return Promise.resolve();
+    if (mlyLoading) return mlyLoading;
+    mlyLoading = new Promise((ok, fail) => {
+      const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "vendor/mapillary-js/mapillary.css"; document.head.appendChild(css);
+      const js = document.createElement("script"); js.src = "vendor/mapillary-js/mapillary.js"; js.onload = ok; js.onerror = () => { mlyLoading = null; fail(new Error("viewer")); };
+      document.head.appendChild(js);
+    });
+    return mlyLoading;
+  }
+  const metres = (a, b) => {
+    const R = 6371000, toR = Math.PI / 180;
+    const dLat = (b.lat - a.lat) * toR, dLon = (b.lon - a.lon) * toR;
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * toR) * Math.cos(b.lat * toR) * Math.sin(dLon / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(h));
+  };
+  function panoStats() {
+    const left = Math.max(0, CFG.walkBudgetMeters - Math.round(round.walked));
+    const b = document.getElementById("walkleft"); if (b) b.textContent = left + " m";
+    const bar = document.getElementById("walkbar"); if (bar) bar.style.width = Math.round(left / CFG.walkBudgetMeters * 100) + "%";
+  }
+  function panoToast(msg) {
+    const el = document.getElementById("panotoast"); if (!el) return;
+    el.textContent = msg; el.hidden = false; clearTimeout(el._t); el._t = setTimeout(() => { el.hidden = true; }, 2600);
+  }
+  function renderPano() {
+    const r = round.data;
+    const totalSoFar = game.results.reduce((a, b) => a + b.score, 0);
+    app.innerHTML = '<section class="play pano"><div class="stage">' +
+      '<div id="mly" class="mly" aria-label="' + esc(t("altStreet", placeName(r.place))) + '"><p class="mly-wait">' + t("panoLoading") + "</p></div>" +
+      '<div class="hud">' +
+        '<div style="display:flex;gap:10px;flex-wrap:wrap"><span class="chip">' + icon.pin + " " + t("youAreIn") + " <b>" + esc(where(r)) + "</b></span>" +
+          '<span class="chip when" style="color:var(--soft)">' + t("noIdea") + "</span></div>" +
+        '<div class="stats">' +
+          '<span class="stat walk"><span class="eyebrow">' + t("walkLeft") + '</span><b id="walkleft">' + CFG.walkBudgetMeters + ' m</b><span class="bar"><i id="walkbar" style="width:100%"></i></span></span>' +
+          '<span class="stat"><span class="eyebrow">' + t("round") + "</span><b>" + (game.index + 1) + " / " + game.rounds.length + "</b></span>" +
+          '<span class="stat"><span class="eyebrow">' + t("time") + '</span><b id="time">' + mmss(round.timeLeft) + "</b></span>" +
+          '<span class="stat"><span class="eyebrow">' + t("score") + "</span><b>" + fmt(totalSoFar) + "</b></span>" +
+        "</div>" +
+      "</div>" +
+      '<span class="chip draghint">' + t("panoHint") + "</span>" +
+      '<div class="toast" id="panotoast" role="status" hidden></div>' +
+      '<span class="mly-credit">' + t("mlyCredit") + "</span>" +
+      '<div class="answer">' + flap(round.guess) +
+        '<div class="slider"><label for="year">' + t("slide") + "</label>" +
+          '<input id="year" type="range" min="' + CFG.minYear + '" max="' + CFG.maxYear + '" step="1" value="' + round.guess + '">' + ticks() + "</div>" +
+        '<button class="btn btn-primary" id="lock">' + t("lock") + "</button>" +
+      "</div></div></section>";
+    const slider = document.getElementById("year");
+    slider.addEventListener("input", () => {
+      round.guess = Number(slider.value);
+      app.querySelector(".answer .flap").outerHTML = flap(round.guess);
+    });
+    document.getElementById("lock").addEventListener("click", lockIn);
+    const thisRound = round;
+    loadMapillary().then(() => {
+      if (round !== thisRound || round.locked) return;
+      const M = window.mapillary;
+      const viewer = new M.Viewer({
+        accessToken: CFG.mapillaryToken, container: "mly", imageId: String(r.start),
+        component: { cover: false, attribution: false, bearing: false, sequence: false, spatial: false, tag: false, popup: false, marker: false, slider: false, zoom: true, direction: true, keyboard: true, cache: true, image: true, pointer: true }
+      });
+      round.viewer = viewer;
+      // Only images from the answer year are reachable, so nobody can walk into another year.
+      viewer.setFilter(["all", [">=", "capturedAt", Date.UTC(r.year, 0, 1)], ["<", "capturedAt", Date.UTC(r.year + 1, 0, 1)]]);
+      const origin = { lat: r.lat, lon: r.lon };
+      viewer.on("image", (ev) => {
+        if (round !== thisRound) return;
+        const w = document.querySelector(".mly-wait"); if (w) w.remove();
+        const img = ev.image, here = { lat: img.lngLat.lat, lon: img.lngLat.lng };
+        if (!round.last) { round.last = { id: img.id, ll: here }; return; }
+        if (img.id === round.last.id) return;
+        const step = metres(round.last.ll, here);
+        if (metres(origin, here) > CFG.roamRadiusMeters) { panoToast(t("tooFar")); viewer.moveTo(round.last.id).catch(() => {}); return; }
+        if (round.walked + step > CFG.walkBudgetMeters) { panoToast(t("noWalk")); viewer.moveTo(round.last.id).catch(() => {}); return; }
+        round.walked += step; round.last = { id: img.id, ll: here }; panoStats();
+      });
+      viewer.moveTo(String(r.start)).catch(() => { const w = document.querySelector(".mly-wait"); if (w) w.textContent = t("panoFail"); });
+    }).catch(() => { const w = document.querySelector(".mly-wait"); if (w) w.textContent = t("panoFail"); });
+  }
+
   function lockIn() {
     if (!round || round.locked) return;
     round.locked = true; stopTimer();
+    if (round.viewer) { try { round.viewer.remove(); } catch (e) { /* already gone */ } round.viewer = null; }
     const r = round.data;
     const diff = Math.abs(round.guess - r.year);
     const score = scoreFor(diff, round.wentInside);
@@ -491,7 +584,7 @@
     const lo = Math.min(res.guess, r.year), hi = Math.max(res.guess, r.year);
     const missed = (r.giveaways || []).filter((g) => res.found.indexOf(g) === -1);
     const last = game.index >= game.rounds.length - 1;
-    const firstImg = r.nodes[0].img;
+    const firstImg = r.nodes && r.nodes.length ? r.nodes[0].img : "";
     app.innerHTML =
       '<section class="result"><div class="result-main">' +
         '<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap" class="eyebrow mono"><span>' + t("round") + " " + (game.index + 1) + " / " + game.rounds.length + " · " + esc(where(r)) + "</span><span>" + t("total") + " " + fmt(total) + "</span></div>" +
@@ -508,7 +601,8 @@
           missed.map((g) => '<span class="pill missed">Missed: ' + esc(g) + "</span>").join("") + "</div></div>" : "") +
         '<div class="actions"><button class="btn btn-primary" id="next">' + (last ? t("finalScore") : t("nextJump")) + "</button></div>" +
       "</div>" +
-      '<aside class="result-side">' + '<span class="eyebrow">' + t("then") + "</span>" + '<img src="' + esc(firstImg) + '" alt="' + esc(r.place) + ", " + r.year + '">' +
+      '<aside class="result-side">' + '<span class="eyebrow">' + t("then") + "</span>" + '<img id="thenimg" src="' + esc(firstImg) + '" alt="' + esc(r.place) + ", " + r.year + '">' +
+        (r.kind === "pano" ? '<a class="btn btn-ghost" style="font-size:16px" href="https://www.mapillary.com/app/?pKey=' + encodeURIComponent(r.start) + '" target="_blank" rel="noopener">' + t("openMly") + "</a>" : "") +
         (r.now && r.now.img ? '' + '<span class="eyebrow" style="margin-top:8px">' + t("now") + "</span>" + '<img src="' + esc(r.now.img) + '" alt="' + esc(t("today", placeName(r.place))) + '">' : "") +
         '<div class="credit">' + '<span class="eyebrow">' + t("credits") + "</span>" + '' +
           ((r.credits && r.credits.length)
@@ -516,6 +610,10 @@
             : "<p style=\"margin:8px 0 0\">" + esc(r.credit || "") + (r.license ? " · " + esc(r.license) : "") + (r.sourceUrl ? ' · <a href="' + esc(r.sourceUrl) + '" target="_blank" ' + 'rel="noopener">' + t("source") + "</a>" + '' : "") + "</p>") +
           (r.now && r.now.credit ? "<p style=\"margin:8px 0 0\">Today: " + esc(r.now.credit) + "</p>" : "") + "</div>" +
       "</aside></section>";
+    if (r.kind === "pano") {
+      fetch("https://graph.mapillary.com/" + encodeURIComponent(r.start) + "?fields=thumb_1024_url&access_token=" + encodeURIComponent(CFG.mapillaryToken))
+        .then((x) => x.json()).then((j) => { const im = document.getElementById("thenimg"); if (im && j.thumb_1024_url) im.src = j.thumb_1024_url; }).catch(() => {});
+    }
     document.getElementById("next").addEventListener("click", () => {
       if (last) renderSummary(); else { game.index += 1; startRound(); }
     });
@@ -556,6 +654,7 @@
 
   // ---------- boot ----------
   function validRound(r) {
+    if (r && r.kind === "pano") return !!(r.id && r.place && Number.isInteger(r.year) && r.start && typeof r.lat === "number" && typeof r.lon === "number" && CFG.mapillaryToken);
     return r && r.id && r.place && Number.isInteger(r.year) && Array.isArray(r.nodes) && r.nodes.length > 0 &&
       r.nodes.every((n) => n.id && n.img && typeof n.x === "number" && typeof n.y === "number");
   }

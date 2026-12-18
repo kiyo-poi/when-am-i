@@ -161,3 +161,14 @@ button{font:inherit;color:inherit}
   .enter{font-size:14px;padding:10px 14px}
   .summary-row{grid-template-columns:28px 1fr 60px 60px 70px;font-size:14px}
 }
+
+/* 360° street rounds */
+.mly{position:absolute;left:0;right:0;top:0;bottom:150px;background:#0E0C0A}
+.mly-wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;color:var(--muted);font-size:16px;text-align:center;padding:0 24px}
+.mly-credit{position:absolute;left:12px;bottom:156px;font-size:11px;color:var(--soft);background:rgba(22,19,15,.7);padding:3px 8px;border-radius:6px;pointer-events:none}
+.play.pano .hud{z-index:4}
+.play.pano .draghint{top:40%}
+@media (max-width: 860px){
+  .mly{bottom:calc(150px + env(safe-area-inset-bottom))}
+  .mly-credit{bottom:calc(156px + env(safe-area-inset-bottom))}
+}

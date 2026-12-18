@@ -91,7 +91,7 @@
       v10: (d) => "Not bad — <em>" + d + " years off.</em>", v25: (d) => "Wrong decade — <em>" + d + " years off.</em>",
       vLost: (d) => "Lost in time — <em>" + d + " years off.</em>",
       total: "Total", yourGuess: "Your guess", itWas: "It was", points: "Points",
-      of5000: (inside) => "of 5,000" + (inside ? " · went inside, max 70%" : " · street only"),
+      of5000: (inside, pano) => "of 5,000" + (pano ? "" : inside ? " · went inside, max 70%" : " · street only"),
       giveaways: "The giveaways", finalScore: "See final score", nextJump: "Next jump", then: "Then", now: "Now",
       today: (pl) => pl + " today", credits: "Photo credits", unknown: "Unknown", source: "Source",
       scored: (a, b) => "You scored <em>" + a + "</em> of " + b + ".", share: "Share result", home: "Back to title",
@@ -130,7 +130,7 @@
       v10: (d) => "なかなか — <em>" + d + " 年のズレ。</em>", v25: (d) => "年代ちがい — <em>" + d + " 年のズレ。</em>",
       vLost: (d) => "時の迷子 — <em>" + d + " 年のズレ。</em>",
       total: "合計", yourGuess: "あなたの答え", itWas: "正解", points: "得点",
-      of5000: (inside) => "5,000点中" + (inside ? " · 建物に入ったので最大70%" : " · 通りだけで回答"),
+      of5000: (inside, pano) => "5,000点中" + (pano ? "" : inside ? " · 建物に入ったので最大70%" : " · 通りだけで回答"),
       giveaways: "決め手になった手がかり", finalScore: "最終スコアを見る", nextJump: "次のジャンプへ", then: "当時", now: "現在",
       today: (pl) => "現在の " + pl, credits: "写真の出典", unknown: "不明", source: "出典",
       scored: (a, b) => b + " 点中 <em>" + a + "</em> 点！", share: "結果をシェア", home: "タイトルに戻る",
@@ -601,10 +601,10 @@
         '<div class="nums">' +
           '<div style="display:flex;flex-direction:column;gap:10px">' + '<span class="eyebrow">' + t("yourGuess") + "</span>" + '' + flap(res.guess) + "</div>" +
           '<div style="display:flex;flex-direction:column;gap:10px">' + '<span class="eyebrow">' + t("itWas") + "</span>" + '' + flap(r.year, "actual") + "</div>" +
-          '<div class="points" style="margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:8px">' + '<span class="eyebrow">' + t("points") + "</span>" + '<b>' + fmt(res.score) + '</b><span style="font-size:14px;color:var(--muted)">' + t("of5000", res.inside) + "</span></div>" +
+          '<div class="points" style="margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:8px">' + '<span class="eyebrow">' + t("points") + "</span>" + '<b>' + fmt(res.score) + '</b><span style="font-size:14px;color:var(--muted)">' + t("of5000", res.inside, r.kind === "pano") + "</span></div>" +
         "</div>" +
         '<div><div class="timeline" aria-hidden="true"><div class="track"></div><div class="gap" style="left:' + pos(lo) + ";width:calc(" + pos(hi) + " - " + pos(lo) + ')"></div>' +
-          '<span class="pin" style="left:' + pos(r.year) + ';background:var(--cyan)"></span><span class="pin" style="left:' + pos(res.guess) + ';background:var(--amber)"></span></div>' + ticks() + "</div>" +
+          '<span class="pin" style="left:' + pos(r.year) + ';background:var(--cyan)"></span><span class="pin" style="left:' + pos(res.guess) + ';background:var(--amber)"></span></div>' + ticks(r) + "</div>" +
         ((r.giveaways || []).length ? '<div style="display:flex;flex-direction:column;gap:10px">' + '<span class="eyebrow">' + t("giveaways") + "</span>" + '<div class="pills">' +
           res.found.map((g) => '<span class="pill">' + esc(g) + "</span>").join("") +
           missed.map((g) => '<span class="pill missed">Missed: ' + esc(g) + "</span>").join("") + "</div></div>" : "") +
